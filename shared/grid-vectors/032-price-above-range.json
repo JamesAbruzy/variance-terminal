@@ -1,0 +1,313 @@
+{
+  "format": 1,
+  "name": "032-price-above-range",
+  "description": "The price (110.2995) above a 100-108 range: price_outside_range, nothing rests.",
+  "input": {
+    "config": {
+      "schema_version": 1,
+      "venue": "lighter",
+      "account": "main",
+      "symbol": "SOL-PERP",
+      "market_type": "perp",
+      "leverage": 1,
+      "grid_type": "static",
+      "range": {
+        "min_price": "100",
+        "max_price": "108"
+      },
+      "bins": null,
+      "dynamic": null,
+      "ladder": {
+        "rungs": 12,
+        "spacing": "auto",
+        "spacing_bps": null,
+        "placement": 0
+      },
+      "take_profit_bps": "10",
+      "total_usd": "500",
+      "capital": {
+        "shape": "spot",
+        "weighting": 0,
+        "concentration": 0
+      },
+      "signals": {
+        "when_not_bullish": "pause_buys",
+        "timeframe": "1h",
+        "agreement": "majority",
+        "follow_regime": false,
+        "indicators": []
+      },
+      "adaptation": {
+        "enabled": false,
+        "spacing_from_volatility": 0,
+        "spacing_from_regime": 0,
+        "capital_from_regime": 0,
+        "weighting_from_momentum": 0,
+        "take_profit_from_regime": 0
+      },
+      "risk": {
+        "stop_loss_bps": null,
+        "max_position_usd": null,
+        "max_open_orders": 8,
+        "activation_band_bps": "500",
+        "post_only_cushion_bps": "1",
+        "park_far_exits_bps": null
+      }
+    },
+    "market": {
+      "meta": {
+        "venue": "lighter",
+        "symbol": "SOL-PERP",
+        "market_type": "perp",
+        "base": "SOL",
+        "quote": "USDC",
+        "tick_size": "0.001",
+        "lot_size": "0.001",
+        "min_size": "0.050",
+        "min_notional": "10",
+        "max_leverage": "50",
+        "max_price_sig_figs": null
+      },
+      "book": {
+        "bids": [
+          [
+            "110.299",
+            "5.200"
+          ],
+          [
+            "110.298",
+            "3.100"
+          ],
+          [
+            "110.297",
+            "40.000"
+          ]
+        ],
+        "asks": [
+          [
+            "110.300",
+            "4.000"
+          ],
+          [
+            "110.301",
+            "8.000"
+          ]
+        ]
+      },
+      "ticker": null,
+      "venue_order_cap": 30,
+      "maker_fee": "0"
+    }
+  },
+  "expected": {
+    "ref_price": "110.2995",
+    "in_range": false,
+    "ladder": {
+      "rungs": 12,
+      "range_min": "100",
+      "range_max": "108",
+      "gap_bps": "70.21",
+      "gap_min_bps": "70.18",
+      "gap_max_bps": "70.26",
+      "rest_cap": 8
+    },
+    "rungs": [
+      {
+        "index": 0,
+        "price": "100",
+        "tp_price": "100.1",
+        "budget_usd": "41.67",
+        "size": "0.416",
+        "notional_usd": "41.6",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 1,
+        "price": "100.702",
+        "tp_price": "100.803",
+        "budget_usd": "41.67",
+        "size": "0.413",
+        "notional_usd": "41.589926",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 2,
+        "price": "101.409",
+        "tp_price": "101.511",
+        "budget_usd": "41.67",
+        "size": "0.41",
+        "notional_usd": "41.57769",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 3,
+        "price": "102.121",
+        "tp_price": "102.224",
+        "budget_usd": "41.67",
+        "size": "0.408",
+        "notional_usd": "41.665368",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 4,
+        "price": "102.838",
+        "tp_price": "102.941",
+        "budget_usd": "41.67",
+        "size": "0.405",
+        "notional_usd": "41.64939",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 5,
+        "price": "103.56",
+        "tp_price": "103.664",
+        "budget_usd": "41.67",
+        "size": "0.402",
+        "notional_usd": "41.63112",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 6,
+        "price": "104.287",
+        "tp_price": "104.392",
+        "budget_usd": "41.67",
+        "size": "0.399",
+        "notional_usd": "41.610513",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 7,
+        "price": "105.019",
+        "tp_price": "105.125",
+        "budget_usd": "41.67",
+        "size": "0.396",
+        "notional_usd": "41.587524",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 8,
+        "price": "105.756",
+        "tp_price": "105.862",
+        "budget_usd": "41.66",
+        "size": "0.393",
+        "notional_usd": "41.562108",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 9,
+        "price": "106.499",
+        "tp_price": "106.606",
+        "budget_usd": "41.66",
+        "size": "0.391",
+        "notional_usd": "41.641109",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 10,
+        "price": "107.247",
+        "tp_price": "107.355",
+        "budget_usd": "41.66",
+        "size": "0.388",
+        "notional_usd": "41.611836",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 11,
+        "price": "108",
+        "tp_price": "108.108",
+        "budget_usd": "41.66",
+        "size": "0.385",
+        "notional_usd": "41.58",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      }
+    ],
+    "stats": {
+      "avg_cost_if_filled": "103.892",
+      "avg_to_current_price": null,
+      "committed_now_usd": null,
+      "can_rest_now": 0,
+      "resting_now_usd": "0",
+      "waiting_usd": "500",
+      "per_rung_usd_min": "41.56",
+      "per_rung_usd_max": "41.67",
+      "per_rung_size_min": "0.385",
+      "per_rung_size_max": "0.416",
+      "position_if_filled": "4.806",
+      "cost_if_filled_usd": "499.31",
+      "unallocated_usd": "0.69",
+      "avg_entry": "103.892",
+      "exit_price": "110.299",
+      "exit_slippage_bps": "0.05",
+      "engine_assumed_slippage_bps": "30",
+      "book_can_absorb_pct": "100",
+      "book_fully_absorbs": true,
+      "book_levels": 3,
+      "round_trip_fee_bps": "0",
+      "net_take_profit_bps": "10"
+    },
+    "issues": [
+      {
+        "code": "price_outside_range",
+        "severity": "warning",
+        "field": "range",
+        "rung": null,
+        "message": "Price (110.3) is outside your range, so the grid will rest nothing until it comes back inside."
+      }
+    ],
+    "advanced_set_count": 1,
+    "debug": {
+      "positions": [
+        "0",
+        "0.090909090909090909090909090909090909090909090909091",
+        "0.18181818181818181818181818181818181818181818181818",
+        "0.27272727272727272727272727272727272727272727272727",
+        "0.36363636363636363636363636363636363636363636363636",
+        "0.45454545454545454545454545454545454545454545454545",
+        "0.54545454545454545454545454545454545454545454545455",
+        "0.63636363636363636363636363636363636363636363636364",
+        "0.72727272727272727272727272727272727272727272727273",
+        "0.81818181818181818181818181818181818181818181818182",
+        "0.90909090909090909090909090909090909090909090909091",
+        "1"
+      ],
+      "weights": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ]
+    }
+  }
+}

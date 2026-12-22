@@ -1,0 +1,273 @@
+{
+  "format": 1,
+  "name": "042-take-profit-coarse-tick",
+  "description": "A 0.5 bps take-profit on a 0.5 tick: each take-profit is the next tick up.",
+  "input": {
+    "config": {
+      "schema_version": 1,
+      "venue": "binance",
+      "account": "main",
+      "symbol": "YFI-PERP",
+      "market_type": "perp",
+      "leverage": 1,
+      "grid_type": "static",
+      "range": {
+        "min_price": "4000",
+        "max_price": "4400"
+      },
+      "bins": null,
+      "dynamic": null,
+      "ladder": {
+        "rungs": 9,
+        "spacing": "auto",
+        "spacing_bps": null,
+        "placement": 0
+      },
+      "take_profit_bps": "0.5",
+      "total_usd": "900",
+      "capital": {
+        "shape": "spot",
+        "weighting": 0,
+        "concentration": 0
+      },
+      "signals": {
+        "when_not_bullish": "pause_buys",
+        "timeframe": "1h",
+        "agreement": "majority",
+        "follow_regime": false,
+        "indicators": []
+      },
+      "adaptation": {
+        "enabled": false,
+        "spacing_from_volatility": 0,
+        "spacing_from_regime": 0,
+        "capital_from_regime": 0,
+        "weighting_from_momentum": 0,
+        "take_profit_from_regime": 0
+      },
+      "risk": {
+        "stop_loss_bps": null,
+        "max_position_usd": null,
+        "max_open_orders": 8,
+        "activation_band_bps": "500",
+        "post_only_cushion_bps": "1",
+        "park_far_exits_bps": null
+      }
+    },
+    "market": {
+      "meta": {
+        "venue": "binance",
+        "symbol": "YFI-PERP",
+        "market_type": "perp",
+        "base": "YFI",
+        "quote": "USDT",
+        "tick_size": "0.5",
+        "lot_size": "0.001",
+        "min_size": "0.001",
+        "min_notional": "5",
+        "max_leverage": null,
+        "max_price_sig_figs": null
+      },
+      "book": {
+        "bids": [
+          [
+            "4210.5",
+            "3.200"
+          ],
+          [
+            "4210.0",
+            "5.000"
+          ]
+        ],
+        "asks": [
+          [
+            "4211.0",
+            "2.000"
+          ]
+        ]
+      },
+      "ticker": null,
+      "venue_order_cap": null,
+      "maker_fee": null
+    }
+  },
+  "expected": {
+    "ref_price": "4210.75",
+    "in_range": true,
+    "ladder": {
+      "rungs": 9,
+      "range_min": "4000",
+      "range_max": "4400",
+      "gap_bps": "119.85",
+      "gap_min_bps": "118.75",
+      "gap_max_bps": "120.85",
+      "rest_cap": 8
+    },
+    "rungs": [
+      {
+        "index": 0,
+        "price": "4000",
+        "tp_price": "4000.5",
+        "budget_usd": "100",
+        "size": "0.025",
+        "notional_usd": "100",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 1,
+        "price": "4047.5",
+        "tp_price": "4048",
+        "budget_usd": "100",
+        "size": "0.024",
+        "notional_usd": "97.14",
+        "status": "resting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 2,
+        "price": "4096",
+        "tp_price": "4096.5",
+        "budget_usd": "100",
+        "size": "0.024",
+        "notional_usd": "98.304",
+        "status": "resting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 3,
+        "price": "4145.5",
+        "tp_price": "4146",
+        "budget_usd": "100",
+        "size": "0.024",
+        "notional_usd": "99.492",
+        "status": "resting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 4,
+        "price": "4195",
+        "tp_price": "4195.5",
+        "budget_usd": "100",
+        "size": "0.023",
+        "notional_usd": "96.485",
+        "status": "resting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 5,
+        "price": "4245.5",
+        "tp_price": "4246",
+        "budget_usd": "100",
+        "size": "0.023",
+        "notional_usd": "97.6465",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 6,
+        "price": "4296",
+        "tp_price": "4296.5",
+        "budget_usd": "100",
+        "size": "0.023",
+        "notional_usd": "98.808",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 7,
+        "price": "4347.5",
+        "tp_price": "4348",
+        "budget_usd": "100",
+        "size": "0.023",
+        "notional_usd": "99.9925",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 8,
+        "price": "4400",
+        "tp_price": "4400.5",
+        "budget_usd": "100",
+        "size": "0.022",
+        "notional_usd": "96.8",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      }
+    ],
+    "stats": {
+      "avg_cost_if_filled": "4192.7",
+      "avg_to_current_price": "4095.2",
+      "committed_now_usd": "491.42",
+      "can_rest_now": 4,
+      "resting_now_usd": "391.42",
+      "waiting_usd": "508.58",
+      "per_rung_usd_min": "96.48",
+      "per_rung_usd_max": "100",
+      "per_rung_size_min": "0.022",
+      "per_rung_size_max": "0.025",
+      "position_if_filled": "0.211",
+      "cost_if_filled_usd": "884.67",
+      "unallocated_usd": "15.33",
+      "avg_entry": "4192.7",
+      "exit_price": "4210.5",
+      "exit_slippage_bps": "0.6",
+      "engine_assumed_slippage_bps": "30",
+      "book_can_absorb_pct": "100",
+      "book_fully_absorbs": true,
+      "book_levels": 2,
+      "round_trip_fee_bps": null,
+      "net_take_profit_bps": null
+    },
+    "issues": [
+      {
+        "code": "leverage_unchecked",
+        "severity": "warning",
+        "field": "leverage",
+        "rung": null,
+        "message": "Binance does not publish the maximum leverage for YFI-PERP; it is checked when trading starts."
+      },
+      {
+        "code": "fees_unknown",
+        "severity": "warning",
+        "field": "take_profit_bps",
+        "rung": null,
+        "message": "Binance does not publish your maker fee without API keys, so the preview cannot check that the 0.5 bps take-profit covers it on both the buy and the sell: keep the take-profit above twice your maker fee."
+      }
+    ],
+    "advanced_set_count": 1,
+    "debug": {
+      "positions": [
+        "0",
+        "0.125",
+        "0.25",
+        "0.375",
+        "0.5",
+        "0.625",
+        "0.75",
+        "0.875",
+        "1"
+      ],
+      "weights": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ]
+    }
+  }
+}

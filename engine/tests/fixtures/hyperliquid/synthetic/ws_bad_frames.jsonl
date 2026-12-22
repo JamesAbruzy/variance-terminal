@@ -1,0 +1,7 @@
+{"channel":"l2Book","data":{"coin":"BTC","time":1791641500000}}
+{"channel":"l2Book","data":{"coin":"BTC","time":1791641500000,"levels":[[{"px":"NaN","sz":"1","n":1}],[]]}}
+{"channel":"l2Book","data":{"coin":"BTC","time":1791641500000,"levels":[[{"px":82730.5,"sz":"1","n":1}],[{"px":"82731.0","sz":"-1","n":1}]]}}
+{"channel":"trades","data":[{"coin":"BTC","side":"X","px":"82734.0","sz":"0.1","time":1791641500000,"hash":"0x00","tid":1,"users":["0x0","0x1"]}]}
+{"channel":"trades","data":[{"coin":"BTC","side":"B","px":"82734.0","sz":"0.1","hash":"0x00","tid":2,"users":["0x0","0x1"]}]}
+{"channel":"candle","data":{"t":1791641460000,"T":1791641519999,"s":"BTC","i":"1m","o":"82740.0","c":"82740.0","h":"82730.0","l":"82750.0","v":"0.1","n":1}}
+[1,2,3]

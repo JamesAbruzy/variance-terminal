@@ -1,0 +1,211 @@
+{
+  "format": 1,
+  "name": "045-exact-tick-rung-needs-snap",
+  "description": "1 to 15.625 with 4 rungs on a 0.01 tick: rung 2 is exactly 6.25 (exp and ln alone give 6.2499...98, which would round down to 6.24; SNAP keeps 6.25).",
+  "input": {
+    "config": {
+      "schema_version": 1,
+      "venue": "binance",
+      "account": "main",
+      "symbol": "SNAP-PERP",
+      "market_type": "perp",
+      "leverage": 1,
+      "grid_type": "static",
+      "range": {
+        "min_price": "1",
+        "max_price": "15.625"
+      },
+      "bins": null,
+      "dynamic": null,
+      "ladder": {
+        "rungs": 4,
+        "spacing": "auto",
+        "spacing_bps": null,
+        "placement": 0
+      },
+      "take_profit_bps": "10",
+      "total_usd": "400",
+      "capital": {
+        "shape": "spot",
+        "weighting": 0,
+        "concentration": 0
+      },
+      "signals": {
+        "when_not_bullish": "pause_buys",
+        "timeframe": "1h",
+        "agreement": "majority",
+        "follow_regime": false,
+        "indicators": []
+      },
+      "adaptation": {
+        "enabled": false,
+        "spacing_from_volatility": 0,
+        "spacing_from_regime": 0,
+        "capital_from_regime": 0,
+        "weighting_from_momentum": 0,
+        "take_profit_from_regime": 0
+      },
+      "risk": {
+        "stop_loss_bps": null,
+        "max_position_usd": null,
+        "max_open_orders": 8,
+        "activation_band_bps": "500",
+        "post_only_cushion_bps": "1",
+        "park_far_exits_bps": null
+      }
+    },
+    "market": {
+      "meta": {
+        "venue": "binance",
+        "symbol": "SNAP-PERP",
+        "market_type": "perp",
+        "base": "SNAP",
+        "quote": "USDT",
+        "tick_size": "0.01",
+        "lot_size": "0.001",
+        "min_size": "0.001",
+        "min_notional": "20",
+        "max_leverage": null,
+        "max_price_sig_figs": null
+      },
+      "book": {
+        "bids": [
+          [
+            "6.30",
+            "100.000"
+          ]
+        ],
+        "asks": [
+          [
+            "6.31",
+            "100.000"
+          ]
+        ]
+      },
+      "ticker": null,
+      "venue_order_cap": null,
+      "maker_fee": null
+    }
+  },
+  "expected": {
+    "ref_price": "6.305",
+    "in_range": true,
+    "ladder": {
+      "rungs": 4,
+      "range_min": "1",
+      "range_max": "15.625",
+      "gap_bps": "15000",
+      "gap_min_bps": "14992",
+      "gap_max_bps": "15000",
+      "rest_cap": 8
+    },
+    "rungs": [
+      {
+        "index": 0,
+        "price": "1",
+        "tp_price": "1.01",
+        "budget_usd": "100",
+        "size": "100",
+        "notional_usd": "100",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 1,
+        "price": "2.5",
+        "tp_price": "2.51",
+        "budget_usd": "100",
+        "size": "40",
+        "notional_usd": "100",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 2,
+        "price": "6.25",
+        "tp_price": "6.26",
+        "budget_usd": "100",
+        "size": "16",
+        "notional_usd": "100",
+        "status": "resting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 3,
+        "price": "15.62",
+        "tp_price": "15.64",
+        "budget_usd": "100",
+        "size": "6.402",
+        "notional_usd": "99.99924",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      }
+    ],
+    "stats": {
+      "avg_cost_if_filled": "2.46",
+      "avg_to_current_price": "1.92",
+      "committed_now_usd": "300",
+      "can_rest_now": 1,
+      "resting_now_usd": "100",
+      "waiting_usd": "300",
+      "per_rung_usd_min": "99.99",
+      "per_rung_usd_max": "100",
+      "per_rung_size_min": "6.402",
+      "per_rung_size_max": "100",
+      "position_if_filled": "162.402",
+      "cost_if_filled_usd": "400",
+      "unallocated_usd": "0",
+      "avg_entry": "2.46",
+      "exit_price": "6.3",
+      "exit_slippage_bps": "7.94",
+      "engine_assumed_slippage_bps": "30",
+      "book_can_absorb_pct": "61.57",
+      "book_fully_absorbs": false,
+      "book_levels": 1,
+      "round_trip_fee_bps": null,
+      "net_take_profit_bps": null
+    },
+    "issues": [
+      {
+        "code": "leverage_unchecked",
+        "severity": "warning",
+        "field": "leverage",
+        "rung": null,
+        "message": "Binance does not publish the maximum leverage for SNAP-PERP; it is checked when trading starts."
+      },
+      {
+        "code": "fees_unknown",
+        "severity": "warning",
+        "field": "take_profit_bps",
+        "rung": null,
+        "message": "Binance does not publish your maker fee without API keys, so the preview cannot check that the 10 bps take-profit covers it on both the buy and the sell: keep the take-profit above twice your maker fee."
+      },
+      {
+        "code": "book_too_thin",
+        "severity": "warning",
+        "field": "market",
+        "rung": null,
+        "message": "The top 1 bids absorb only 61.57% of the full position: the exit price and slippage shown cover only that part, and the rest would sell below every visible bid, so a full exit costs more."
+      }
+    ],
+    "advanced_set_count": 1,
+    "debug": {
+      "positions": [
+        "0",
+        "0.33333333333333333333333333333333333333333333333333",
+        "0.66666666666666666666666666666666666666666666666667",
+        "1"
+      ],
+      "weights": [
+        "1",
+        "1",
+        "1",
+        "1"
+      ]
+    }
+  }
+}

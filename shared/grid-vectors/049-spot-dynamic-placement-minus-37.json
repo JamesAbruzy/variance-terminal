@@ -1,0 +1,578 @@
+{
+  "format": 1,
+  "name": "049-spot-dynamic-placement-minus-37",
+  "description": "A rebalance-on-exit dynamic grid on LIT/USDC spot inside its range, placement -37, Curve with weighting -15.",
+  "input": {
+    "config": {
+      "schema_version": 1,
+      "venue": "lighter",
+      "account": "main",
+      "symbol": "LIT/USDC",
+      "market_type": "spot",
+      "leverage": 1,
+      "grid_type": "dynamic",
+      "range": {
+        "min_price": "3.2",
+        "max_price": "4.4"
+      },
+      "bins": null,
+      "dynamic": {
+        "mode": "rebalance_on_exit",
+        "trailing_trigger_bps": "50",
+        "exit_grace_seconds": 300,
+        "schedule_minutes": 240,
+        "schedule_min_move_bps": "100",
+        "cooldown_seconds": 600,
+        "max_rebalances_per_day": 12
+      },
+      "ladder": {
+        "rungs": 33,
+        "spacing": "auto",
+        "spacing_bps": null,
+        "placement": -37
+      },
+      "take_profit_bps": "30",
+      "total_usd": "1500",
+      "capital": {
+        "shape": "curve",
+        "weighting": -15,
+        "concentration": 15
+      },
+      "signals": {
+        "when_not_bullish": "pause_buys",
+        "timeframe": "1h",
+        "agreement": "majority",
+        "follow_regime": false,
+        "indicators": []
+      },
+      "adaptation": {
+        "enabled": false,
+        "spacing_from_volatility": 0,
+        "spacing_from_regime": 0,
+        "capital_from_regime": 0,
+        "weighting_from_momentum": 0,
+        "take_profit_from_regime": 0
+      },
+      "risk": {
+        "stop_loss_bps": null,
+        "max_position_usd": null,
+        "max_open_orders": 12,
+        "activation_band_bps": "500",
+        "post_only_cushion_bps": "1",
+        "park_far_exits_bps": null
+      }
+    },
+    "market": {
+      "meta": {
+        "venue": "lighter",
+        "symbol": "LIT/USDC",
+        "market_type": "spot",
+        "base": "LIT",
+        "quote": "USDC",
+        "tick_size": "0.0001",
+        "lot_size": "0.1",
+        "min_size": "1",
+        "min_notional": "5",
+        "max_leverage": null,
+        "max_price_sig_figs": null
+      },
+      "book": {
+        "bids": [
+          [
+            "3.6808",
+            "1200.0"
+          ],
+          [
+            "3.6805",
+            "900.0"
+          ]
+        ],
+        "asks": [
+          [
+            "3.6812",
+            "800.0"
+          ]
+        ]
+      },
+      "ticker": null,
+      "venue_order_cap": 30,
+      "maker_fee": "0"
+    }
+  },
+  "expected": {
+    "ref_price": "3.681",
+    "in_range": true,
+    "ladder": {
+      "rungs": 33,
+      "range_min": "3.2",
+      "range_max": "4.4",
+      "gap_bps": "100.01",
+      "gap_min_bps": "54.69",
+      "gap_max_bps": "180.24",
+      "rest_cap": 12
+    },
+    "rungs": [
+      {
+        "index": 0,
+        "price": "3.2",
+        "tp_price": "3.2096",
+        "budget_usd": "17.97",
+        "size": "5.6",
+        "notional_usd": "17.92",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 1,
+        "price": "3.2175",
+        "tp_price": "3.2272",
+        "budget_usd": "18.95",
+        "size": "5.8",
+        "notional_usd": "18.6615",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 2,
+        "price": "3.2358",
+        "tp_price": "3.2456",
+        "budget_usd": "20.05",
+        "size": "6.1",
+        "notional_usd": "19.73838",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 3,
+        "price": "3.2546",
+        "tp_price": "3.2644",
+        "budget_usd": "21.28",
+        "size": "6.5",
+        "notional_usd": "21.1549",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 4,
+        "price": "3.2742",
+        "tp_price": "3.2841",
+        "budget_usd": "22.66",
+        "size": "6.9",
+        "notional_usd": "22.59198",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 5,
+        "price": "3.2945",
+        "tp_price": "3.3044",
+        "budget_usd": "24.22",
+        "size": "7.3",
+        "notional_usd": "24.04985",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 6,
+        "price": "3.3155",
+        "tp_price": "3.3255",
+        "budget_usd": "25.99",
+        "size": "7.8",
+        "notional_usd": "25.8609",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 7,
+        "price": "3.3374",
+        "tp_price": "3.3475",
+        "budget_usd": "28",
+        "size": "8.3",
+        "notional_usd": "27.70042",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 8,
+        "price": "3.3601",
+        "tp_price": "3.3702",
+        "budget_usd": "30.3",
+        "size": "9",
+        "notional_usd": "30.2409",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 9,
+        "price": "3.3837",
+        "tp_price": "3.3939",
+        "budget_usd": "32.94",
+        "size": "9.7",
+        "notional_usd": "32.82189",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 10,
+        "price": "3.4082",
+        "tp_price": "3.4185",
+        "budget_usd": "35.98",
+        "size": "10.5",
+        "notional_usd": "35.7861",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 11,
+        "price": "3.4338",
+        "tp_price": "3.4442",
+        "budget_usd": "39.49",
+        "size": "11.5",
+        "notional_usd": "39.4887",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 12,
+        "price": "3.4605",
+        "tp_price": "3.4709",
+        "budget_usd": "43.54",
+        "size": "12.5",
+        "notional_usd": "43.25625",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 13,
+        "price": "3.4883",
+        "tp_price": "3.4988",
+        "budget_usd": "48.22",
+        "size": "13.8",
+        "notional_usd": "48.13854",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 14,
+        "price": "3.5174",
+        "tp_price": "3.528",
+        "budget_usd": "53.58",
+        "size": "15.2",
+        "notional_usd": "53.46448",
+        "status": "resting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 15,
+        "price": "3.5478",
+        "tp_price": "3.5585",
+        "budget_usd": "59.64",
+        "size": "16.8",
+        "notional_usd": "59.60304",
+        "status": "resting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 16,
+        "price": "3.5795",
+        "tp_price": "3.5903",
+        "budget_usd": "66.3",
+        "size": "18.5",
+        "notional_usd": "66.22075",
+        "status": "resting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 17,
+        "price": "3.6128",
+        "tp_price": "3.6237",
+        "budget_usd": "73.31",
+        "size": "20.2",
+        "notional_usd": "72.97856",
+        "status": "resting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 18,
+        "price": "3.6477",
+        "tp_price": "3.6587",
+        "budget_usd": "80.12",
+        "size": "21.9",
+        "notional_usd": "79.88463",
+        "status": "resting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 19,
+        "price": "3.6843",
+        "tp_price": "3.6954",
+        "budget_usd": "85.86",
+        "size": "23.3",
+        "notional_usd": "85.84419",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 20,
+        "price": "3.7227",
+        "tp_price": "3.7339",
+        "budget_usd": "89.35",
+        "size": "24",
+        "notional_usd": "89.3448",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 21,
+        "price": "3.7632",
+        "tp_price": "3.7745",
+        "budget_usd": "89.5",
+        "size": "23.7",
+        "notional_usd": "89.18784",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 22,
+        "price": "3.8058",
+        "tp_price": "3.8173",
+        "budget_usd": "85.76",
+        "size": "22.5",
+        "notional_usd": "85.6305",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 23,
+        "price": "3.8507",
+        "tp_price": "3.8623",
+        "budget_usd": "78.53",
+        "size": "20.3",
+        "notional_usd": "78.16921",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 24,
+        "price": "3.8981",
+        "tp_price": "3.9098",
+        "budget_usd": "69.04",
+        "size": "17.7",
+        "notional_usd": "68.99637",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 25,
+        "price": "3.9483",
+        "tp_price": "3.9602",
+        "budget_usd": "58.75",
+        "size": "14.8",
+        "notional_usd": "58.43484",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 26,
+        "price": "4.0014",
+        "tp_price": "4.0135",
+        "budget_usd": "48.86",
+        "size": "12.2",
+        "notional_usd": "48.81708",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 27,
+        "price": "4.0578",
+        "tp_price": "4.07",
+        "budget_usd": "40.04",
+        "size": "9.8",
+        "notional_usd": "39.76644",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 28,
+        "price": "4.1176",
+        "tp_price": "4.13",
+        "budget_usd": "32.55",
+        "size": "7.9",
+        "notional_usd": "32.52904",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 29,
+        "price": "4.1814",
+        "tp_price": "4.194",
+        "budget_usd": "26.38",
+        "size": "6.3",
+        "notional_usd": "26.34282",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 30,
+        "price": "4.2494",
+        "tp_price": "4.2622",
+        "budget_usd": "21.37",
+        "size": "5",
+        "notional_usd": "21.247",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 31,
+        "price": "4.3221",
+        "tp_price": "4.3351",
+        "budget_usd": "17.35",
+        "size": "4",
+        "notional_usd": "17.2884",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 32,
+        "price": "4.4",
+        "tp_price": "4.4132",
+        "budget_usd": "14.12",
+        "size": "3.2",
+        "notional_usd": "14.08",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      }
+    ],
+    "stats": {
+      "avg_cost_if_filled": "3.6594",
+      "avg_to_current_price": "3.4575",
+      "committed_now_usd": "739.56",
+      "can_rest_now": 5,
+      "resting_now_usd": "332.15",
+      "waiting_usd": "1167.85",
+      "per_rung_usd_min": "14.08",
+      "per_rung_usd_max": "89.34",
+      "per_rung_size_min": "3.2",
+      "per_rung_size_max": "24",
+      "position_if_filled": "408.6",
+      "cost_if_filled_usd": "1495.24",
+      "unallocated_usd": "4.76",
+      "avg_entry": "3.6594",
+      "exit_price": "3.6808",
+      "exit_slippage_bps": "0.55",
+      "engine_assumed_slippage_bps": "30",
+      "book_can_absorb_pct": "100",
+      "book_fully_absorbs": true,
+      "book_levels": 2,
+      "round_trip_fee_bps": "0",
+      "net_take_profit_bps": "30"
+    },
+    "issues": [],
+    "advanced_set_count": 5,
+    "debug": {
+      "positions": [
+        "0",
+        "0.017221135029354207436399217221135029354207436399217",
+        "0.034948371723590150913423351866560762509928514694201",
+        "0.053204353083434099153567110036275695284159613059249",
+        "0.072013093289689034369885433715220949263502454991819",
+        "0.091400083090984628167843788948899044453676776069799",
+        "0.11139240506329113924050632911392405063291139240507",
+        "0.13201885983711958851264466352336048006858122588941",
+        "0.15331010452961672473867595818815331010452961672474",
+        "0.17529880478087649402390438247011952191235059760956",
+        "0.1980198019801980198019801980198019801980198019802",
+        "0.22151029748283752860411899313501144164759725400458",
+        "0.24581005586592178770949720670391061452513966480447",
+        "0.27096162955945049739459971577451444812884888678351",
+        "0.29701060752169720347155255544840887174541947926711",
+        "0.32400589101620029455081001472754050073637702503683",
+        "0.35200000000000000000000000000000000000000000000001",
+        "0.38104941416199694345389709628120224146714212939379",
+        "0.41121495327102803738317757009345794392523364485982",
+        "0.44256220222339862361037586024351508734780307040763",
+        "0.47516198704103671706263498920086393088552915766739",
+        "0.50909090909090909090909090909090909090909090909091",
+        "0.54443194600674915635545556805399325084364454443194",
+        "0.58127512923607122343480758184951177484204480183802",
+        "0.61971830985915492957746478873239436619718309859154",
+        "0.6598680263947210557888422315536892621475704859028",
+        "0.70184049079754601226993865030674846625766871165647",
+        "0.74576271186440677966101694915254237288135593220335",
+        "0.79177377892030848329048843187660668380462724935735",
+        "0.84002633311389071757735352205398288347597103357474",
+        "0.89068825910931174089068825910931174089068825910933",
+        "0.94394463667820069204152249134948096885813148788928",
+        "1"
+      ],
+      "weights": [
+        "0.2",
+        "0.21099524799453913184607416565428981266453610068237",
+        "0.22324118205304750553593877632313928652044645913278",
+        "0.23693588181743317513147958239916978443881478017986",
+        "0.25231604903887973333895578351540101880758618897416",
+        "0.26966528190559003338259070918650794390905481282157",
+        "0.28932388735933825714452421627680087060001655442676",
+        "0.31170014990029729587171575579718109647337965793734",
+        "0.33728252290068255979580665745296627725173664139453",
+        "0.36665126142974996004716594031694475278913973989625",
+        "0.40048613348171142413682021846721527513397955896568",
+        "0.43956324901824718415983713939540223679258615843658",
+        "0.48472743449644678157117273318352401701894669602015",
+        "0.53681504514000568001042827260359601843874983865685",
+        "0.59648363105375554245737083889923908761599545051997",
+        "0.66387995760140680212258233517215309915368605809142",
+        "0.73805787687479473050395942050140495566178885523488",
+        "0.81608391619910840932785106485669005158034718434691",
+        "0.89193873192164520656618050894001342527613352047356",
+        "0.95576673219671357761294633053226024975254498735309",
+        "0.99467016970291841787729287129662771260834750906814",
+        "0.99630314232902033271719038817005545286506469500925",
+        "0.95465814666527314763715499415405743577521496170591",
+        "0.87423592665535987393875270246387517376133787581816",
+        "0.76857968102473941981665201557202059525304533467283",
+        "0.65405407310534717883238762802462364818705169231296",
+        "0.54386931072296679142570182980683115951556688490892",
+        "0.44569500380973114183084793730271035158375966038976",
+        "0.36236138949372016900027397655337495854302152878914",
+        "0.29366331103575480298533375358635063137176948508544",
+        "0.23794892629534882920228754006810286355670475790427",
+        "0.19312072014981644371784017663539583254486133092857",
+        "0.15714285714285714285714285714285714285714285714286"
+      ]
+    }
+  }
+}

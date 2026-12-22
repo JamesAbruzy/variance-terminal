@@ -1,0 +1,49 @@
+# Secrets — never commit real keys or passwords
+.env
+.env.*
+!.env.example
+# Key files a venue might hand you: keep them out of the repo (store them on the server only)
+*.pem
+*.key
+
+# Python
+**/.venv/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+engine/build/
+
+# Engine runtime data (SQLite dev DB, logs)
+engine/data/
+*.db
+*.sqlite
+*.sqlite3
+# SQLite side files hold database pages too (session token hashes, event log)
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Web
+node_modules/
+web/dist/
+web/coverage/
+web/.vite/
+*.tsbuildinfo
+
+# Database backups (pg_dump output; contains session rows and the event log)
+backups/
+*.dump
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Claude Code local settings
+.claude/settings.local.json

@@ -1,0 +1,483 @@
+{
+  "format": 1,
+  "name": "052-bin-sigfigs-hyperliquid-subdollar",
+  "description": "Bins on a sub-dollar Hyperliquid perp (anchor 0.0123, 50 bps, bins -12 to 12): bin prices on the 5-significant-figure grid.",
+  "input": {
+    "config": {
+      "schema_version": 1,
+      "venue": "hyperliquid",
+      "account": "main",
+      "symbol": "PUMP-PERP",
+      "market_type": "perp",
+      "leverage": 1,
+      "grid_type": "bin",
+      "range": null,
+      "bins": {
+        "anchor_price": "0.0123",
+        "bin_step_bps": 50,
+        "lo": -12,
+        "hi": 12
+      },
+      "dynamic": null,
+      "ladder": {
+        "rungs": null,
+        "spacing": "auto",
+        "spacing_bps": null,
+        "placement": 0
+      },
+      "take_profit_bps": "35",
+      "total_usd": "2500",
+      "capital": {
+        "shape": "spot",
+        "weighting": 0,
+        "concentration": 0
+      },
+      "signals": {
+        "when_not_bullish": "pause_buys",
+        "timeframe": "1h",
+        "agreement": "majority",
+        "follow_regime": false,
+        "indicators": []
+      },
+      "adaptation": {
+        "enabled": false,
+        "spacing_from_volatility": 0,
+        "spacing_from_regime": 0,
+        "capital_from_regime": 0,
+        "weighting_from_momentum": 0,
+        "take_profit_from_regime": 0
+      },
+      "risk": {
+        "stop_loss_bps": null,
+        "max_position_usd": null,
+        "max_open_orders": 8,
+        "activation_band_bps": "500",
+        "post_only_cushion_bps": "1",
+        "park_far_exits_bps": null
+      }
+    },
+    "market": {
+      "meta": {
+        "venue": "hyperliquid",
+        "symbol": "PUMP-PERP",
+        "market_type": "perp",
+        "base": "PUMP",
+        "quote": "USDC",
+        "tick_size": "0.000001",
+        "lot_size": "1",
+        "min_size": "1",
+        "min_notional": "10",
+        "max_leverage": "10",
+        "max_price_sig_figs": 5
+      },
+      "book": {
+        "bids": [
+          [
+            "0.012301",
+            "50000"
+          ],
+          [
+            "0.012300",
+            "120000"
+          ]
+        ],
+        "asks": [
+          [
+            "0.012305",
+            "40000"
+          ]
+        ]
+      },
+      "ticker": null,
+      "venue_order_cap": null,
+      "maker_fee": null
+    }
+  },
+  "expected": {
+    "ref_price": "0.012303",
+    "in_range": true,
+    "ladder": {
+      "rungs": 25,
+      "range_min": "0.0115854356778907907798616669154",
+      "range_max": "0.0130586370859333446961134036944",
+      "gap_bps": "50",
+      "gap_min_bps": "49.32",
+      "gap_max_bps": "50.66",
+      "rest_cap": 8
+    },
+    "rungs": [
+      {
+        "index": 0,
+        "price": "0.011585",
+        "tp_price": "0.011626",
+        "budget_usd": "100",
+        "size": "8631",
+        "notional_usd": "99.990135",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 1,
+        "price": "0.011643",
+        "tp_price": "0.011684",
+        "budget_usd": "100",
+        "size": "8588",
+        "notional_usd": "99.990084",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 2,
+        "price": "0.011701",
+        "tp_price": "0.011742",
+        "budget_usd": "100",
+        "size": "8546",
+        "notional_usd": "99.996746",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 3,
+        "price": "0.01176",
+        "tp_price": "0.011802",
+        "budget_usd": "100",
+        "size": "8503",
+        "notional_usd": "99.99528",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 4,
+        "price": "0.011818",
+        "tp_price": "0.01186",
+        "budget_usd": "100",
+        "size": "8461",
+        "notional_usd": "99.992098",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 5,
+        "price": "0.011877",
+        "tp_price": "0.011919",
+        "budget_usd": "100",
+        "size": "8419",
+        "notional_usd": "99.992463",
+        "status": "resting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 6,
+        "price": "0.011937",
+        "tp_price": "0.011979",
+        "budget_usd": "100",
+        "size": "8377",
+        "notional_usd": "99.996249",
+        "status": "resting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 7,
+        "price": "0.011997",
+        "tp_price": "0.012039",
+        "budget_usd": "100",
+        "size": "8335",
+        "notional_usd": "99.994995",
+        "status": "resting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 8,
+        "price": "0.012057",
+        "tp_price": "0.0121",
+        "budget_usd": "100",
+        "size": "8293",
+        "notional_usd": "99.988701",
+        "status": "resting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 9,
+        "price": "0.012117",
+        "tp_price": "0.01216",
+        "budget_usd": "100",
+        "size": "8252",
+        "notional_usd": "99.989484",
+        "status": "resting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 10,
+        "price": "0.012177",
+        "tp_price": "0.01222",
+        "budget_usd": "100",
+        "size": "8212",
+        "notional_usd": "99.997524",
+        "status": "resting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 11,
+        "price": "0.012238",
+        "tp_price": "0.012281",
+        "budget_usd": "100",
+        "size": "8171",
+        "notional_usd": "99.996698",
+        "status": "resting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 12,
+        "price": "0.0123",
+        "tp_price": "0.012344",
+        "budget_usd": "100",
+        "size": "8130",
+        "notional_usd": "99.999",
+        "status": "resting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 13,
+        "price": "0.012361",
+        "tp_price": "0.012405",
+        "budget_usd": "100",
+        "size": "8089",
+        "notional_usd": "99.988129",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 14,
+        "price": "0.012423",
+        "tp_price": "0.012467",
+        "budget_usd": "100",
+        "size": "8049",
+        "notional_usd": "99.992727",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 15,
+        "price": "0.012485",
+        "tp_price": "0.012529",
+        "budget_usd": "100",
+        "size": "8009",
+        "notional_usd": "99.992365",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 16,
+        "price": "0.012547",
+        "tp_price": "0.012591",
+        "budget_usd": "100",
+        "size": "7970",
+        "notional_usd": "99.99959",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 17,
+        "price": "0.01261",
+        "tp_price": "0.012655",
+        "budget_usd": "100",
+        "size": "7930",
+        "notional_usd": "99.9973",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 18,
+        "price": "0.012673",
+        "tp_price": "0.012718",
+        "budget_usd": "100",
+        "size": "7890",
+        "notional_usd": "99.98997",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 19,
+        "price": "0.012737",
+        "tp_price": "0.012782",
+        "budget_usd": "100",
+        "size": "7851",
+        "notional_usd": "99.998187",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 20,
+        "price": "0.0128",
+        "tp_price": "0.012845",
+        "budget_usd": "100",
+        "size": "7812",
+        "notional_usd": "99.9936",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 21,
+        "price": "0.012864",
+        "tp_price": "0.01291",
+        "budget_usd": "100",
+        "size": "7773",
+        "notional_usd": "99.991872",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 22,
+        "price": "0.012929",
+        "tp_price": "0.012975",
+        "budget_usd": "100",
+        "size": "7734",
+        "notional_usd": "99.992886",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 23,
+        "price": "0.012993",
+        "tp_price": "0.013039",
+        "budget_usd": "100",
+        "size": "7696",
+        "notional_usd": "99.994128",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 24,
+        "price": "0.013058",
+        "tp_price": "0.013104",
+        "budget_usd": "100",
+        "size": "7658",
+        "notional_usd": "99.998164",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      }
+    ],
+    "stats": {
+      "avg_cost_if_filled": "0.012292",
+      "avg_to_current_price": "0.011935",
+      "committed_now_usd": "1299.92",
+      "can_rest_now": 8,
+      "resting_now_usd": "799.96",
+      "waiting_usd": "1700.04",
+      "per_rung_usd_min": "99.98",
+      "per_rung_usd_max": "100",
+      "per_rung_size_min": "7658",
+      "per_rung_size_max": "8631",
+      "position_if_filled": "203379",
+      "cost_if_filled_usd": "2499.85",
+      "unallocated_usd": "0.15",
+      "avg_entry": "0.012292",
+      "exit_price": "0.0123",
+      "exit_slippage_bps": "2.2",
+      "engine_assumed_slippage_bps": "30",
+      "book_can_absorb_pct": "83.58",
+      "book_fully_absorbs": false,
+      "book_levels": 2,
+      "round_trip_fee_bps": null,
+      "net_take_profit_bps": null
+    },
+    "issues": [
+      {
+        "code": "fees_unknown",
+        "severity": "warning",
+        "field": "take_profit_bps",
+        "rung": null,
+        "message": "Hyperliquid does not publish your maker fee without API keys, so the preview cannot check that the 35 bps take-profit covers it on both the buy and the sell: keep the take-profit above twice your maker fee."
+      },
+      {
+        "code": "book_too_thin",
+        "severity": "warning",
+        "field": "market",
+        "rung": null,
+        "message": "The top 2 bids absorb only 83.58% of the full position: the exit price and slippage shown cover only that part, and the rest would sell below every visible bid, so a full exit costs more."
+      }
+    ],
+    "advanced_set_count": 1,
+    "debug": {
+      "positions": [
+        "0",
+        "0.041666666666666666666666666666666666666666666666667",
+        "0.083333333333333333333333333333333333333333333333333",
+        "0.125",
+        "0.16666666666666666666666666666666666666666666666667",
+        "0.20833333333333333333333333333333333333333333333333",
+        "0.25",
+        "0.29166666666666666666666666666666666666666666666667",
+        "0.33333333333333333333333333333333333333333333333333",
+        "0.375",
+        "0.41666666666666666666666666666666666666666666666667",
+        "0.45833333333333333333333333333333333333333333333333",
+        "0.5",
+        "0.54166666666666666666666666666666666666666666666667",
+        "0.58333333333333333333333333333333333333333333333333",
+        "0.625",
+        "0.66666666666666666666666666666666666666666666666667",
+        "0.70833333333333333333333333333333333333333333333333",
+        "0.75",
+        "0.79166666666666666666666666666666666666666666666667",
+        "0.83333333333333333333333333333333333333333333333333",
+        "0.875",
+        "0.91666666666666666666666666666666666666666666666667",
+        "0.95833333333333333333333333333333333333333333333333",
+        "1"
+      ],
+      "weights": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ]
+    }
+  }
+}

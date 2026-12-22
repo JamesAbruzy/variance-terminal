@@ -1,0 +1,7 @@
+{"format":"replay/1","venue":"hyperliquid","symbol":"BTC-PERP","meta":{"venue":"hyperliquid","symbol":"BTC-PERP","market_type":"perp","base":"BTC","quote":"USDC","tick_size":"1","lot_size":"0.00001","min_size":"0.00001","min_notional":"10","max_leverage":null,"maker_fee":null,"taker_fee":null,"max_price_sig_figs":5},"source":"synthetic","description":"Hyperliquid 5 s snapshots: a bid placed at 81990 at t=2.5 s goes live with only a stale book, so its queue waits for the t=5 snapshot, where the level has grown to 3 (assigned, not a minimum). Prints at 81990 then eat 1 + 1.5 of it; the third print (0.6) fills 0.1.","recorded_at":null}
+{"t":"2026-10-11T12:00:00.000Z","kind":"book","ts":"2026-10-11T12:00:00.000Z","seq":null,"bids":[["82000","1"],["81990","2"]],"asks":[["82010","1"]]}
+{"t":"2026-10-11T12:00:05.000Z","kind":"book","ts":"2026-10-11T12:00:05.000Z","seq":null,"bids":[["82000","1"],["81990","3"]],"asks":[["82010","1"]]}
+{"t":"2026-10-11T12:00:06.000Z","kind":"trade","trade_id":"h1","price":"81990","size":"1","side":"sell","ts":"2026-10-11T12:00:06.000Z"}
+{"t":"2026-10-11T12:00:07.000Z","kind":"trade","trade_id":"h2","price":"81990","size":"1.5","side":"sell","ts":"2026-10-11T12:00:07.000Z"}
+{"t":"2026-10-11T12:00:08.000Z","kind":"trade","trade_id":"h3","price":"81990","size":"0.6","side":"sell","ts":"2026-10-11T12:00:08.000Z"}
+{"t":"2026-10-11T12:00:10.000Z","kind":"book","ts":"2026-10-11T12:00:10.000Z","seq":null,"bids":[["82000","1"],["81990","0.4"]],"asks":[["82010","1"]]}

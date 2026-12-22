@@ -1,0 +1,2 @@
+{"type":"ping"}
+{"type":"shutdown","close_in_ms":1000}

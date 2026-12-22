@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="no-referrer" />
+    <!-- Fallback until React loads; each page then sets its own title ("Grid trading · Terminal"). -->
+    <title>Terminal</title>
+    <!-- Classic blocking script (no type="module", defer or async): it puts a saved dark theme
+         on <html> before the first paint, so dark-theme users get no white flash. -->
+    <script src="/theme-init.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <!-- No inline scripts: the production CSP (nginx.conf) only allows scripts from 'self', so
+         every script is a same-origin file. -->
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

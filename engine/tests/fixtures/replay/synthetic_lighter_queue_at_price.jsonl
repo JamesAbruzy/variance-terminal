@@ -1,0 +1,6 @@
+{"format":"replay/1","venue":"lighter","symbol":"SOL-PERP","meta":{"venue":"lighter","symbol":"SOL-PERP","market_type":"perp","base":"SOL","quote":"USDC","tick_size":"0.001","lot_size":"0.001","min_size":"0.001","min_notional":"1","max_leverage":null,"maker_fee":null,"taker_fee":null,"max_price_sig_figs":null},"source":"synthetic","description":"A 1-lot bid at 99.990 behind 2 visible there: print q1 (1.5) only eats the queue; q2 (1.0) eats the last 0.5 and fills 0.5; q3 (0.2) fills 0.2 (partially filled 0.7); q4 trades through and fills the last 0.3.","recorded_at":null}
+{"t":"2026-10-11T12:00:00.000Z","kind":"book","ts":"2026-10-11T12:00:00.000Z","seq":null,"bids":[["100.000","5"],["99.990","2"],["99.980","3"]],"asks":[["100.010","4"],["100.020","6"]]}
+{"t":"2026-10-11T12:00:02.000Z","kind":"trade","trade_id":"q1","price":"99.990","size":"1.5","side":"sell","ts":"2026-10-11T12:00:02.000Z"}
+{"t":"2026-10-11T12:00:03.000Z","kind":"trade","trade_id":"q2","price":"99.990","size":"1.0","side":"sell","ts":"2026-10-11T12:00:03.000Z"}
+{"t":"2026-10-11T12:00:04.000Z","kind":"trade","trade_id":"q3","price":"99.990","size":"0.2","side":"sell","ts":"2026-10-11T12:00:04.000Z"}
+{"t":"2026-10-11T12:00:05.000Z","kind":"trade","trade_id":"q4","price":"99.900","size":"5","side":"sell","ts":"2026-10-11T12:00:05.000Z"}

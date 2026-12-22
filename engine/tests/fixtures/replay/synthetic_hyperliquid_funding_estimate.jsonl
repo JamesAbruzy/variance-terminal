@@ -1,0 +1,24 @@
+{"format":"replay/1","venue":"hyperliquid","symbol":"BTC-PERP","meta":{"venue":"hyperliquid","symbol":"BTC-PERP","market_type":"perp","base":"BTC","quote":"USDC","tick_size":"1","lot_size":"0.00001","min_size":"0.00001","min_notional":"10","max_leverage":null,"maker_fee":null,"taker_fee":null,"max_price_sig_figs":5},"source":"synthetic","description":"BTC-PERP on hyperliquid: an hourly rate of 0.0000125 seen up to the funding time at t=60 s. The paper venue only ESTIMATES it (unit unconfirmed, D-059): never credited.","recorded_at":null}
+{"t":"2026-10-11T12:00:00.000Z","kind":"book","ts":"2026-10-11T12:00:00.000Z","seq":null,"bids":[["82000","5"]],"asks":[["82010","5"]]}
+{"t":"2026-10-11T12:00:05.000Z","kind":"book","ts":"2026-10-11T12:00:05.000Z","seq":null,"bids":[["82000","5"]],"asks":[["82010","5"]]}
+{"t":"2026-10-11T12:00:05.100Z","kind":"ticker","mid":null,"last":null,"mark":"82000","funding":{"rate":"0.0000125","interval_hours":1,"next_funding_time":"2026-10-11T12:01:00.000Z"}}
+{"t":"2026-10-11T12:00:10.000Z","kind":"book","ts":"2026-10-11T12:00:10.000Z","seq":null,"bids":[["82000","5"]],"asks":[["82010","5"]]}
+{"t":"2026-10-11T12:00:10.100Z","kind":"ticker","mid":null,"last":null,"mark":"82000","funding":{"rate":"0.0000125","interval_hours":1,"next_funding_time":"2026-10-11T12:01:00.000Z"}}
+{"t":"2026-10-11T12:00:15.000Z","kind":"book","ts":"2026-10-11T12:00:15.000Z","seq":null,"bids":[["82000","5"]],"asks":[["82010","5"]]}
+{"t":"2026-10-11T12:00:15.100Z","kind":"ticker","mid":null,"last":null,"mark":"82000","funding":{"rate":"0.0000125","interval_hours":1,"next_funding_time":"2026-10-11T12:01:00.000Z"}}
+{"t":"2026-10-11T12:00:20.000Z","kind":"book","ts":"2026-10-11T12:00:20.000Z","seq":null,"bids":[["82000","5"]],"asks":[["82010","5"]]}
+{"t":"2026-10-11T12:00:20.100Z","kind":"ticker","mid":null,"last":null,"mark":"82000","funding":{"rate":"0.0000125","interval_hours":1,"next_funding_time":"2026-10-11T12:01:00.000Z"}}
+{"t":"2026-10-11T12:00:25.000Z","kind":"book","ts":"2026-10-11T12:00:25.000Z","seq":null,"bids":[["82000","5"]],"asks":[["82010","5"]]}
+{"t":"2026-10-11T12:00:25.100Z","kind":"ticker","mid":null,"last":null,"mark":"82000","funding":{"rate":"0.0000125","interval_hours":1,"next_funding_time":"2026-10-11T12:01:00.000Z"}}
+{"t":"2026-10-11T12:00:30.000Z","kind":"book","ts":"2026-10-11T12:00:30.000Z","seq":null,"bids":[["82000","5"]],"asks":[["82010","5"]]}
+{"t":"2026-10-11T12:00:30.100Z","kind":"ticker","mid":null,"last":null,"mark":"82000","funding":{"rate":"0.0000125","interval_hours":1,"next_funding_time":"2026-10-11T12:01:00.000Z"}}
+{"t":"2026-10-11T12:00:35.000Z","kind":"book","ts":"2026-10-11T12:00:35.000Z","seq":null,"bids":[["82000","5"]],"asks":[["82010","5"]]}
+{"t":"2026-10-11T12:00:35.100Z","kind":"ticker","mid":null,"last":null,"mark":"82000","funding":{"rate":"0.0000125","interval_hours":1,"next_funding_time":"2026-10-11T12:01:00.000Z"}}
+{"t":"2026-10-11T12:00:40.000Z","kind":"book","ts":"2026-10-11T12:00:40.000Z","seq":null,"bids":[["82000","5"]],"asks":[["82010","5"]]}
+{"t":"2026-10-11T12:00:40.100Z","kind":"ticker","mid":null,"last":null,"mark":"82000","funding":{"rate":"0.0000125","interval_hours":1,"next_funding_time":"2026-10-11T12:01:00.000Z"}}
+{"t":"2026-10-11T12:00:45.000Z","kind":"book","ts":"2026-10-11T12:00:45.000Z","seq":null,"bids":[["82000","5"]],"asks":[["82010","5"]]}
+{"t":"2026-10-11T12:00:45.100Z","kind":"ticker","mid":null,"last":null,"mark":"82000","funding":{"rate":"0.0000125","interval_hours":1,"next_funding_time":"2026-10-11T12:01:00.000Z"}}
+{"t":"2026-10-11T12:00:50.000Z","kind":"book","ts":"2026-10-11T12:00:50.000Z","seq":null,"bids":[["82000","5"]],"asks":[["82010","5"]]}
+{"t":"2026-10-11T12:00:50.100Z","kind":"ticker","mid":null,"last":null,"mark":"82000","funding":{"rate":"0.0000125","interval_hours":1,"next_funding_time":"2026-10-11T12:01:00.000Z"}}
+{"t":"2026-10-11T12:00:55.000Z","kind":"book","ts":"2026-10-11T12:00:55.000Z","seq":null,"bids":[["82000","5"]],"asks":[["82010","5"]]}
+{"t":"2026-10-11T12:00:55.100Z","kind":"ticker","mid":null,"last":null,"mark":"82000","funding":{"rate":"0.0000125","interval_hours":1,"next_funding_time":"2026-10-11T12:01:00.000Z"}}

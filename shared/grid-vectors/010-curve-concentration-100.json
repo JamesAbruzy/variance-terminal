@@ -1,0 +1,305 @@
+{
+  "format": 1,
+  "name": "010-curve-concentration-100",
+  "description": "Curve with concentration 100 (a = 25): the middle gets about 26 times the edges' capital.",
+  "input": {
+    "config": {
+      "schema_version": 1,
+      "venue": "lighter",
+      "account": "main",
+      "symbol": "SOL-PERP",
+      "market_type": "perp",
+      "leverage": 1,
+      "grid_type": "static",
+      "range": {
+        "min_price": "104.15",
+        "max_price": "117.776"
+      },
+      "bins": null,
+      "dynamic": null,
+      "ladder": {
+        "rungs": 12,
+        "spacing": "auto",
+        "spacing_bps": null,
+        "placement": 0
+      },
+      "take_profit_bps": "10",
+      "total_usd": "2000",
+      "capital": {
+        "shape": "curve",
+        "weighting": 0,
+        "concentration": 100
+      },
+      "signals": {
+        "when_not_bullish": "pause_buys",
+        "timeframe": "1h",
+        "agreement": "majority",
+        "follow_regime": false,
+        "indicators": []
+      },
+      "adaptation": {
+        "enabled": false,
+        "spacing_from_volatility": 0,
+        "spacing_from_regime": 0,
+        "capital_from_regime": 0,
+        "weighting_from_momentum": 0,
+        "take_profit_from_regime": 0
+      },
+      "risk": {
+        "stop_loss_bps": null,
+        "max_position_usd": null,
+        "max_open_orders": 8,
+        "activation_band_bps": "500",
+        "post_only_cushion_bps": "1",
+        "park_far_exits_bps": null
+      }
+    },
+    "market": {
+      "meta": {
+        "venue": "lighter",
+        "symbol": "SOL-PERP",
+        "market_type": "perp",
+        "base": "SOL",
+        "quote": "USDC",
+        "tick_size": "0.001",
+        "lot_size": "0.001",
+        "min_size": "0.050",
+        "min_notional": "10",
+        "max_leverage": "50",
+        "max_price_sig_figs": null
+      },
+      "book": {
+        "bids": [
+          [
+            "110.299",
+            "5.200"
+          ],
+          [
+            "110.298",
+            "3.100"
+          ],
+          [
+            "110.297",
+            "40.000"
+          ]
+        ],
+        "asks": [
+          [
+            "110.300",
+            "4.000"
+          ],
+          [
+            "110.301",
+            "8.000"
+          ]
+        ]
+      },
+      "ticker": null,
+      "venue_order_cap": 30,
+      "maker_fee": "0"
+    }
+  },
+  "expected": {
+    "ref_price": "110.2995",
+    "in_range": true,
+    "ladder": {
+      "rungs": 12,
+      "range_min": "104.15",
+      "range_max": "117.776",
+      "gap_bps": "112.4",
+      "gap_min_bps": "112.34",
+      "gap_max_bps": "112.48",
+      "rest_cap": 8
+    },
+    "rungs": [
+      {
+        "index": 0,
+        "price": "104.15",
+        "tp_price": "104.255",
+        "budget_usd": "25.21",
+        "size": "0.242",
+        "notional_usd": "25.2043",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 1,
+        "price": "105.32",
+        "tp_price": "105.426",
+        "budget_usd": "36.96",
+        "size": "0.35",
+        "notional_usd": "36.862",
+        "status": "resting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 2,
+        "price": "106.504",
+        "tp_price": "106.611",
+        "budget_usd": "58.93",
+        "size": "0.553",
+        "notional_usd": "58.896712",
+        "status": "resting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 3,
+        "price": "107.701",
+        "tp_price": "107.809",
+        "budget_usd": "106.33",
+        "size": "0.987",
+        "notional_usd": "106.300887",
+        "status": "resting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 4,
+        "price": "108.912",
+        "tp_price": "109.021",
+        "budget_usd": "229.26",
+        "size": "2.105",
+        "notional_usd": "229.25976",
+        "status": "resting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 5,
+        "price": "110.136",
+        "tp_price": "110.247",
+        "budget_usd": "543.31",
+        "size": "4.933",
+        "notional_usd": "543.300888",
+        "status": "resting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 6,
+        "price": "111.374",
+        "tp_price": "111.486",
+        "budget_usd": "543.31",
+        "size": "4.878",
+        "notional_usd": "543.282372",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 7,
+        "price": "112.626",
+        "tp_price": "112.739",
+        "budget_usd": "229.26",
+        "size": "2.035",
+        "notional_usd": "229.19391",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 8,
+        "price": "113.892",
+        "tp_price": "114.006",
+        "budget_usd": "106.33",
+        "size": "0.933",
+        "notional_usd": "106.261236",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 9,
+        "price": "115.172",
+        "tp_price": "115.288",
+        "budget_usd": "58.93",
+        "size": "0.511",
+        "notional_usd": "58.852892",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 10,
+        "price": "116.466",
+        "tp_price": "116.583",
+        "budget_usd": "36.96",
+        "size": "0.317",
+        "notional_usd": "36.919722",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 11,
+        "price": "117.776",
+        "tp_price": "117.894",
+        "budget_usd": "25.21",
+        "size": "0.214",
+        "notional_usd": "25.204064",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      }
+    ],
+    "stats": {
+      "avg_cost_if_filled": "110.729",
+      "avg_to_current_price": "109.032",
+      "committed_now_usd": "999.82",
+      "can_rest_now": 5,
+      "resting_now_usd": "974.62",
+      "waiting_usd": "1025.38",
+      "per_rung_usd_min": "25.2",
+      "per_rung_usd_max": "543.3",
+      "per_rung_size_min": "0.214",
+      "per_rung_size_max": "4.933",
+      "position_if_filled": "18.058",
+      "cost_if_filled_usd": "1999.54",
+      "unallocated_usd": "0.46",
+      "avg_entry": "110.729",
+      "exit_price": "110.297",
+      "exit_slippage_bps": "0.16",
+      "engine_assumed_slippage_bps": "30",
+      "book_can_absorb_pct": "100",
+      "book_fully_absorbs": true,
+      "book_levels": 3,
+      "round_trip_fee_bps": "0",
+      "net_take_profit_bps": "10"
+    },
+    "issues": [],
+    "advanced_set_count": 3,
+    "debug": {
+      "positions": [
+        "0",
+        "0.090909090909090909090909090909090909090909090909091",
+        "0.18181818181818181818181818181818181818181818181818",
+        "0.27272727272727272727272727272727272727272727272727",
+        "0.36363636363636363636363636363636363636363636363636",
+        "0.45454545454545454545454545454545454545454545454545",
+        "0.54545454545454545454545454545454545454545454545455",
+        "0.63636363636363636363636363636363636363636363636364",
+        "0.72727272727272727272727272727272727272727272727273",
+        "0.81818181818181818181818181818181818181818181818182",
+        "0.90909090909090909090909090909090909090909090909091",
+        "1"
+      ],
+      "weights": [
+        "0.038461538461538461538461538461538461538461538461538",
+        "0.056383970177073625349487418452935694315004659832244",
+        "0.089895988112927191679049034175334323922734026745911",
+        "0.16219839142091152815013404825737265415549597855228",
+        "0.34971098265895953757225433526011560693641618497108",
+        "0.82876712328767123287671232876712328767123287671227",
+        "0.82876712328767123287671232876712328767123287671227",
+        "0.34971098265895953757225433526011560693641618497105",
+        "0.16219839142091152815013404825737265415549597855225",
+        "0.089895988112927191679049034175334323922734026745927",
+        "0.056383970177073625349487418452935694315004659832247",
+        "0.038461538461538461538461538461538461538461538461538"
+      ]
+    }
+  }
+}

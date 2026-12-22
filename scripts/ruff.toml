@@ -1,0 +1,6 @@
+# Lint the Python helpers in scripts/ with the engine's rules (same line length, same checks).
+extend = "../engine/pyproject.toml"
+
+[lint.per-file-ignores]
+# pytest tests use plain `assert` (S101).
+"test_*.py" = ["S101"]

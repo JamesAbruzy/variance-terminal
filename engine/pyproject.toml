@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools==84.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "terminal-engine"
+version = "0.1.0"
+description = "Trading terminal engine: FastAPI API, auth, venue adapters and money math."
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi==0.142.2",
+  "starlette==1.7.0",            # pinned explicitly: FastAPI's starlette range is open-ended
+  "pydantic==2.13.5",
+  "pydantic-settings==2.15.0",
+  "uvicorn[standard]==0.54.0",
+  "sqlalchemy[asyncio]==2.0.54",
+  "aiosqlite==0.22.1",
+  "asyncpg==0.31.0",
+  "alembic==1.20.0",
+  "argon2-cffi==25.1.0",
+  # Phase 2 market data (DECISIONS D-056): plain async REST and WebSocket clients, no venue SDKs.
+  "httpx2==2.13.1",             # REST client (pydantic's maintained httpx fork); also the TestClient's
+  "websockets==17.1",           # already locked as a uvicorn[standard] dependency; 17.2 is under 7 days old
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==9.1.1",
+  "pytest-asyncio==1.4.0",
+  "ruff==0.16.10",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.ruff]
+target-version = "py311"        # makes ruff reject 3.12-only syntax (verified)
+line-length = 100
+extend-exclude = ["alembic/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "ASYNC", "S", "SIM", "RUF"]
+ignore = ["B008", "RUF001", "RUF002", "RUF003"]   # FastAPI Depends() defaults; allow — · ⓘ in strings
+
+[tool.ruff.lint.isort]
+# The engine/alembic/ migrations folder would otherwise make ruff treat the installed
+# alembic package as first-party code.
+known-third-party = ["alembic"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "S311"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-ra"
+# Tests that call real public venue endpoints are opt-in (DECISIONS D-066): run them with
+# `pytest --live -m live`; tests/conftest.py skips them otherwise.
+markers = ["live: calls public venue endpoints; skipped unless pytest is run with --live"]
+# Pydantic-v1 style calls (.copy(update=...), .dict(), parse_obj, ...) skip the models'
+# validators or behave differently; make any use of them fail the tests instead of warning.
+filterwarnings = ["error::pydantic.PydanticDeprecatedSince20"]

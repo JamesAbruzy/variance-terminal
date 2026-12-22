@@ -1,0 +1,19 @@
+{"format":"replay/1","venue":"binance","symbol":"SOL-PERP","meta":{"venue":"binance","symbol":"SOL-PERP","market_type":"perp","base":"SOL","quote":"USDT","tick_size":"0.01","lot_size":"0.01","min_size":"0.01","min_notional":"1","max_leverage":null,"maker_fee":null,"taker_fee":null,"max_price_sig_figs":null},"source":"synthetic","description":"Binance SOL-PERP: the funding rate 0.0001 (mark 100) is seen every 5 s up to the funding time at t=60 s; then the next interval's rate. A long opened before t=60 pays 0.01 per lot; one opened after it pays nothing for this funding time.","recorded_at":null}
+{"t":"2026-10-11T12:00:00.000Z","kind":"book","ts":"2026-10-11T12:00:00.000Z","seq":null,"bids":[["100.00","50"]],"asks":[["100.01","50"]]}
+{"t":"2026-10-11T12:00:05.000Z","kind":"ticker","mid":null,"last":null,"mark":"100","funding":{"rate":"0.0001","interval_hours":1,"next_funding_time":"2026-10-11T12:01:00.000Z"}}
+{"t":"2026-10-11T12:00:10.000Z","kind":"ticker","mid":null,"last":null,"mark":"100","funding":{"rate":"0.0001","interval_hours":1,"next_funding_time":"2026-10-11T12:01:00.000Z"}}
+{"t":"2026-10-11T12:00:15.000Z","kind":"ticker","mid":null,"last":null,"mark":"100","funding":{"rate":"0.0001","interval_hours":1,"next_funding_time":"2026-10-11T12:01:00.000Z"}}
+{"t":"2026-10-11T12:00:20.000Z","kind":"ticker","mid":null,"last":null,"mark":"100","funding":{"rate":"0.0001","interval_hours":1,"next_funding_time":"2026-10-11T12:01:00.000Z"}}
+{"t":"2026-10-11T12:00:25.000Z","kind":"ticker","mid":null,"last":null,"mark":"100","funding":{"rate":"0.0001","interval_hours":1,"next_funding_time":"2026-10-11T12:01:00.000Z"}}
+{"t":"2026-10-11T12:00:30.000Z","kind":"ticker","mid":null,"last":null,"mark":"100","funding":{"rate":"0.0001","interval_hours":1,"next_funding_time":"2026-10-11T12:01:00.000Z"}}
+{"t":"2026-10-11T12:00:35.000Z","kind":"ticker","mid":null,"last":null,"mark":"100","funding":{"rate":"0.0001","interval_hours":1,"next_funding_time":"2026-10-11T12:01:00.000Z"}}
+{"t":"2026-10-11T12:00:40.000Z","kind":"ticker","mid":null,"last":null,"mark":"100","funding":{"rate":"0.0001","interval_hours":1,"next_funding_time":"2026-10-11T12:01:00.000Z"}}
+{"t":"2026-10-11T12:00:45.000Z","kind":"ticker","mid":null,"last":null,"mark":"100","funding":{"rate":"0.0001","interval_hours":1,"next_funding_time":"2026-10-11T12:01:00.000Z"}}
+{"t":"2026-10-11T12:00:50.000Z","kind":"ticker","mid":null,"last":null,"mark":"100","funding":{"rate":"0.0001","interval_hours":1,"next_funding_time":"2026-10-11T12:01:00.000Z"}}
+{"t":"2026-10-11T12:00:55.000Z","kind":"ticker","mid":null,"last":null,"mark":"100","funding":{"rate":"0.0001","interval_hours":1,"next_funding_time":"2026-10-11T12:01:00.000Z"}}
+{"t":"2026-10-11T12:01:00.010Z","kind":"book","ts":"2026-10-11T12:01:00.010Z","seq":null,"bids":[["100.00","50"]],"asks":[["100.01","50"]]}
+{"t":"2026-10-11T12:01:05.000Z","kind":"ticker","mid":null,"last":null,"mark":"100","funding":{"rate":"0.00005","interval_hours":1,"next_funding_time":"2026-10-11T20:01:00.000Z"}}
+{"t":"2026-10-11T12:01:10.000Z","kind":"ticker","mid":null,"last":null,"mark":"100","funding":{"rate":"0.00005","interval_hours":1,"next_funding_time":"2026-10-11T20:01:00.000Z"}}
+{"t":"2026-10-11T12:01:15.000Z","kind":"ticker","mid":null,"last":null,"mark":"100","funding":{"rate":"0.00005","interval_hours":1,"next_funding_time":"2026-10-11T20:01:00.000Z"}}
+{"t":"2026-10-11T12:01:20.000Z","kind":"ticker","mid":null,"last":null,"mark":"100","funding":{"rate":"0.00005","interval_hours":1,"next_funding_time":"2026-10-11T20:01:00.000Z"}}
+{"t":"2026-10-11T12:01:25.000Z","kind":"ticker","mid":null,"last":null,"mark":"100","funding":{"rate":"0.00005","interval_hours":1,"next_funding_time":"2026-10-11T20:01:00.000Z"}}

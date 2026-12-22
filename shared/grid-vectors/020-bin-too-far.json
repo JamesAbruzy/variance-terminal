@@ -1,0 +1,156 @@
+{
+  "format": 1,
+  "name": "020-bin-too-far",
+  "description": "Bins 30 to 40 at a 1000 bps step reach more than 20 times the anchor: stop with bins_too_far.",
+  "input": {
+    "config": {
+      "schema_version": 1,
+      "venue": "lighter",
+      "account": "main",
+      "symbol": "SOL-PERP",
+      "market_type": "perp",
+      "leverage": 1,
+      "grid_type": "bin",
+      "range": null,
+      "bins": {
+        "anchor_price": "100",
+        "bin_step_bps": 1000,
+        "lo": 30,
+        "hi": 40
+      },
+      "dynamic": null,
+      "ladder": {
+        "rungs": null,
+        "spacing": "auto",
+        "spacing_bps": null,
+        "placement": 0
+      },
+      "take_profit_bps": "10",
+      "total_usd": "500",
+      "capital": {
+        "shape": "spot",
+        "weighting": 0,
+        "concentration": 0
+      },
+      "signals": {
+        "when_not_bullish": "pause_buys",
+        "timeframe": "1h",
+        "agreement": "majority",
+        "follow_regime": false,
+        "indicators": []
+      },
+      "adaptation": {
+        "enabled": false,
+        "spacing_from_volatility": 0,
+        "spacing_from_regime": 0,
+        "capital_from_regime": 0,
+        "weighting_from_momentum": 0,
+        "take_profit_from_regime": 0
+      },
+      "risk": {
+        "stop_loss_bps": null,
+        "max_position_usd": null,
+        "max_open_orders": 8,
+        "activation_band_bps": "500",
+        "post_only_cushion_bps": "1",
+        "park_far_exits_bps": null
+      }
+    },
+    "market": {
+      "meta": {
+        "venue": "lighter",
+        "symbol": "SOL-PERP",
+        "market_type": "perp",
+        "base": "SOL",
+        "quote": "USDC",
+        "tick_size": "0.001",
+        "lot_size": "0.001",
+        "min_size": "0.050",
+        "min_notional": "10",
+        "max_leverage": "50",
+        "max_price_sig_figs": null
+      },
+      "book": {
+        "bids": [
+          [
+            "110.299",
+            "5.200"
+          ],
+          [
+            "110.298",
+            "3.100"
+          ],
+          [
+            "110.297",
+            "40.000"
+          ]
+        ],
+        "asks": [
+          [
+            "110.300",
+            "4.000"
+          ],
+          [
+            "110.301",
+            "8.000"
+          ]
+        ]
+      },
+      "ticker": null,
+      "venue_order_cap": 30,
+      "maker_fee": "0"
+    }
+  },
+  "expected": {
+    "ref_price": "110.2995",
+    "in_range": null,
+    "ladder": {
+      "rungs": 0,
+      "range_min": null,
+      "range_max": null,
+      "gap_bps": null,
+      "gap_min_bps": null,
+      "gap_max_bps": null,
+      "rest_cap": 8
+    },
+    "rungs": [],
+    "stats": {
+      "avg_cost_if_filled": null,
+      "avg_to_current_price": null,
+      "committed_now_usd": null,
+      "can_rest_now": 0,
+      "resting_now_usd": "0",
+      "waiting_usd": "500",
+      "per_rung_usd_min": null,
+      "per_rung_usd_max": null,
+      "per_rung_size_min": null,
+      "per_rung_size_max": null,
+      "position_if_filled": null,
+      "cost_if_filled_usd": null,
+      "unallocated_usd": null,
+      "avg_entry": null,
+      "exit_price": null,
+      "exit_slippage_bps": null,
+      "engine_assumed_slippage_bps": "30",
+      "book_can_absorb_pct": null,
+      "book_fully_absorbs": null,
+      "book_levels": null,
+      "round_trip_fee_bps": null,
+      "net_take_profit_bps": null
+    },
+    "issues": [
+      {
+        "code": "bins_too_far",
+        "severity": "error",
+        "field": "bins",
+        "rung": null,
+        "message": "Every bin must stay within 20 times the anchor price 100: shift the bins back or re-anchor the ladder."
+      }
+    ],
+    "advanced_set_count": 1,
+    "debug": {
+      "positions": [],
+      "weights": []
+    }
+  }
+}

@@ -1,0 +1,328 @@
+{
+  "format": 1,
+  "name": "043-advanced-many-set",
+  "description": "Many advanced settings changed, four indicators and adaptation on: 21 set.",
+  "input": {
+    "config": {
+      "schema_version": 1,
+      "venue": "lighter",
+      "account": "main",
+      "symbol": "SOL-PERP",
+      "market_type": "perp",
+      "leverage": 1,
+      "grid_type": "static",
+      "range": {
+        "min_price": "104.15",
+        "max_price": "117.776"
+      },
+      "bins": null,
+      "dynamic": null,
+      "ladder": {
+        "rungs": 12,
+        "spacing": "auto",
+        "spacing_bps": null,
+        "placement": 20
+      },
+      "take_profit_bps": "10",
+      "total_usd": "1000",
+      "capital": {
+        "shape": "curve",
+        "weighting": 30,
+        "concentration": 40
+      },
+      "signals": {
+        "when_not_bullish": "ignore",
+        "timeframe": "4h",
+        "agreement": "all",
+        "follow_regime": true,
+        "indicators": [
+          {
+            "kind": "ema",
+            "timeframe": "1h",
+            "fast": 21,
+            "slow": 50
+          },
+          {
+            "kind": "rsi",
+            "timeframe": null,
+            "period": 14,
+            "bullish_above": 55
+          },
+          {
+            "kind": "atr",
+            "timeframe": "4h",
+            "period": 14
+          },
+          {
+            "kind": "regime",
+            "timeframe": null,
+            "lookback": 100
+          }
+        ]
+      },
+      "adaptation": {
+        "enabled": true,
+        "spacing_from_volatility": 40,
+        "spacing_from_regime": 20,
+        "capital_from_regime": 60,
+        "weighting_from_momentum": 10,
+        "take_profit_from_regime": 30
+      },
+      "risk": {
+        "stop_loss_bps": "200",
+        "max_position_usd": "1200",
+        "max_open_orders": 8,
+        "activation_band_bps": "800",
+        "post_only_cushion_bps": "2",
+        "park_far_exits_bps": "300"
+      }
+    },
+    "market": {
+      "meta": {
+        "venue": "lighter",
+        "symbol": "SOL-PERP",
+        "market_type": "perp",
+        "base": "SOL",
+        "quote": "USDC",
+        "tick_size": "0.001",
+        "lot_size": "0.001",
+        "min_size": "0.050",
+        "min_notional": "10",
+        "max_leverage": "50",
+        "max_price_sig_figs": null
+      },
+      "book": {
+        "bids": [
+          [
+            "110.299",
+            "5.200"
+          ],
+          [
+            "110.298",
+            "3.100"
+          ],
+          [
+            "110.297",
+            "40.000"
+          ]
+        ],
+        "asks": [
+          [
+            "110.300",
+            "4.000"
+          ],
+          [
+            "110.301",
+            "8.000"
+          ]
+        ]
+      },
+      "ticker": null,
+      "venue_order_cap": 30,
+      "maker_fee": "0"
+    }
+  },
+  "expected": {
+    "ref_price": "110.2995",
+    "in_range": true,
+    "ladder": {
+      "rungs": 12,
+      "range_min": "104.15",
+      "range_max": "117.776",
+      "gap_bps": "112.4",
+      "gap_min_bps": "83.39",
+      "gap_max_bps": "150.26",
+      "rest_cap": 8
+    },
+    "rungs": [
+      {
+        "index": 0,
+        "price": "104.15",
+        "tp_price": "104.255",
+        "budget_usd": "15",
+        "size": "0.144",
+        "notional_usd": "14.9976",
+        "status": "resting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 1,
+        "price": "105.715",
+        "tp_price": "105.821",
+        "budget_usd": "26.46",
+        "size": "0.25",
+        "notional_usd": "26.42875",
+        "status": "resting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 2,
+        "price": "107.2",
+        "tp_price": "107.308",
+        "budget_usd": "50.18",
+        "size": "0.468",
+        "notional_usd": "50.1696",
+        "status": "resting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 3,
+        "price": "108.611",
+        "tp_price": "108.72",
+        "budget_usd": "102.19",
+        "size": "0.94",
+        "notional_usd": "102.09434",
+        "status": "resting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 4,
+        "price": "109.954",
+        "tp_price": "110.064",
+        "budget_usd": "193.91",
+        "size": "1.763",
+        "notional_usd": "193.848902",
+        "status": "resting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 5,
+        "price": "111.232",
+        "tp_price": "111.344",
+        "budget_usd": "221.26",
+        "size": "1.989",
+        "notional_usd": "221.240448",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 6,
+        "price": "112.45",
+        "tp_price": "112.563",
+        "budget_usd": "147.14",
+        "size": "1.308",
+        "notional_usd": "147.0846",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 7,
+        "price": "113.613",
+        "tp_price": "113.727",
+        "budget_usd": "89.19",
+        "size": "0.785",
+        "notional_usd": "89.186205",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 8,
+        "price": "114.723",
+        "tp_price": "114.838",
+        "budget_usd": "58.14",
+        "size": "0.506",
+        "notional_usd": "58.049838",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 9,
+        "price": "115.785",
+        "tp_price": "115.901",
+        "budget_usd": "41.1",
+        "size": "0.354",
+        "notional_usd": "40.98789",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 10,
+        "price": "116.802",
+        "tp_price": "116.919",
+        "budget_usd": "30.96",
+        "size": "0.265",
+        "notional_usd": "30.95253",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 11,
+        "price": "117.776",
+        "tp_price": "117.894",
+        "budget_usd": "24.47",
+        "size": "0.207",
+        "notional_usd": "24.379632",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      }
+    ],
+    "stats": {
+      "avg_cost_if_filled": "111.306",
+      "avg_to_current_price": "108.707",
+      "committed_now_usd": "387.54",
+      "can_rest_now": 5,
+      "resting_now_usd": "387.54",
+      "waiting_usd": "612.46",
+      "per_rung_usd_min": "14.99",
+      "per_rung_usd_max": "221.24",
+      "per_rung_size_min": "0.144",
+      "per_rung_size_max": "1.989",
+      "position_if_filled": "8.979",
+      "cost_if_filled_usd": "999.42",
+      "unallocated_usd": "0.58",
+      "avg_entry": "111.306",
+      "exit_price": "110.298",
+      "exit_slippage_bps": "0.1",
+      "engine_assumed_slippage_bps": "30",
+      "book_can_absorb_pct": "100",
+      "book_fully_absorbs": true,
+      "book_levels": 3,
+      "round_trip_fee_bps": "0",
+      "net_take_profit_bps": "10"
+    },
+    "issues": [],
+    "advanced_set_count": 21,
+    "debug": {
+      "positions": [
+        "0",
+        "0.12133891213389121338912133891213389121338912133891",
+        "0.23481781376518218623481781376518218623481781376518",
+        "0.34117647058823529411764705882352941176470588235294",
+        "0.44106463878326996197718631178707224334600760456274",
+        "0.53505535055350553505535055350553505535055350553505",
+        "0.62365591397849462365591397849462365591397849462366",
+        "0.70731707317073170731707317073170731707317073170732",
+        "0.78644067796610169491525423728813559322033898305085",
+        "0.86138613861386138613861386138613861386138613861386",
+        "0.93247588424437299035369774919614147909967845659164",
+        "1"
+      ],
+      "weights": [
+        "0.065517241379310344827586206896551724137931034482758",
+        "0.11557931054265758890727608858431860917594901525171",
+        "0.21918444101572727317636248968777633054443600987339",
+        "0.44636312565206923303282416200743693320135897916053",
+        "0.84697589080039719944150129291442569900548921563192",
+        "0.96646925748955577758335964880493246846026018667586",
+        "0.6426839875424370808899862517886703515614040010101",
+        "0.3895708624905151336312283955821600202343815867128",
+        "0.25396976075219436203150768296099561897275224772662",
+        "0.17949928323366582494106921143707151468621229479191",
+        "0.13522371581698172012286922707513167040927233835439",
+        "0.10689655172413793103448275862068965517241379310345"
+      ]
+    }
+  }
+}

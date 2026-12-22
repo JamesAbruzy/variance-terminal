@@ -1,0 +1,797 @@
+{
+  "format": 1,
+  "name": "046-binance-spot-top-50",
+  "description": "Binance SOL/USDT spot with a 50-level book: the exit walk reports book_levels 50.",
+  "input": {
+    "config": {
+      "schema_version": 1,
+      "venue": "binance",
+      "account": "main",
+      "symbol": "SOL/USDT",
+      "market_type": "spot",
+      "leverage": 1,
+      "grid_type": "static",
+      "range": {
+        "min_price": "100",
+        "max_price": "120"
+      },
+      "bins": null,
+      "dynamic": null,
+      "ladder": {
+        "rungs": 20,
+        "spacing": "auto",
+        "spacing_bps": null,
+        "placement": 0
+      },
+      "take_profit_bps": "10",
+      "total_usd": "2000",
+      "capital": {
+        "shape": "spot",
+        "weighting": 0,
+        "concentration": 0
+      },
+      "signals": {
+        "when_not_bullish": "pause_buys",
+        "timeframe": "1h",
+        "agreement": "majority",
+        "follow_regime": false,
+        "indicators": []
+      },
+      "adaptation": {
+        "enabled": false,
+        "spacing_from_volatility": 0,
+        "spacing_from_regime": 0,
+        "capital_from_regime": 0,
+        "weighting_from_momentum": 0,
+        "take_profit_from_regime": 0
+      },
+      "risk": {
+        "stop_loss_bps": null,
+        "max_position_usd": null,
+        "max_open_orders": 8,
+        "activation_band_bps": "500",
+        "post_only_cushion_bps": "1",
+        "park_far_exits_bps": null
+      }
+    },
+    "market": {
+      "meta": {
+        "venue": "binance",
+        "symbol": "SOL/USDT",
+        "market_type": "spot",
+        "base": "SOL",
+        "quote": "USDT",
+        "tick_size": "0.01",
+        "lot_size": "0.001",
+        "min_size": "0.001",
+        "min_notional": "5",
+        "max_leverage": null,
+        "max_price_sig_figs": null
+      },
+      "book": {
+        "bids": [
+          [
+            "110.30",
+            "0.500"
+          ],
+          [
+            "110.29",
+            "0.500"
+          ],
+          [
+            "110.28",
+            "0.500"
+          ],
+          [
+            "110.27",
+            "0.500"
+          ],
+          [
+            "110.26",
+            "0.500"
+          ],
+          [
+            "110.25",
+            "0.500"
+          ],
+          [
+            "110.24",
+            "0.500"
+          ],
+          [
+            "110.23",
+            "0.500"
+          ],
+          [
+            "110.22",
+            "0.500"
+          ],
+          [
+            "110.21",
+            "0.500"
+          ],
+          [
+            "110.20",
+            "0.500"
+          ],
+          [
+            "110.19",
+            "0.500"
+          ],
+          [
+            "110.18",
+            "0.500"
+          ],
+          [
+            "110.17",
+            "0.500"
+          ],
+          [
+            "110.16",
+            "0.500"
+          ],
+          [
+            "110.15",
+            "0.500"
+          ],
+          [
+            "110.14",
+            "0.500"
+          ],
+          [
+            "110.13",
+            "0.500"
+          ],
+          [
+            "110.12",
+            "0.500"
+          ],
+          [
+            "110.11",
+            "0.500"
+          ],
+          [
+            "110.10",
+            "0.500"
+          ],
+          [
+            "110.09",
+            "0.500"
+          ],
+          [
+            "110.08",
+            "0.500"
+          ],
+          [
+            "110.07",
+            "0.500"
+          ],
+          [
+            "110.06",
+            "0.500"
+          ],
+          [
+            "110.05",
+            "0.500"
+          ],
+          [
+            "110.04",
+            "0.500"
+          ],
+          [
+            "110.03",
+            "0.500"
+          ],
+          [
+            "110.02",
+            "0.500"
+          ],
+          [
+            "110.01",
+            "0.500"
+          ],
+          [
+            "110.00",
+            "0.500"
+          ],
+          [
+            "109.99",
+            "0.500"
+          ],
+          [
+            "109.98",
+            "0.500"
+          ],
+          [
+            "109.97",
+            "0.500"
+          ],
+          [
+            "109.96",
+            "0.500"
+          ],
+          [
+            "109.95",
+            "0.500"
+          ],
+          [
+            "109.94",
+            "0.500"
+          ],
+          [
+            "109.93",
+            "0.500"
+          ],
+          [
+            "109.92",
+            "0.500"
+          ],
+          [
+            "109.91",
+            "0.500"
+          ],
+          [
+            "109.90",
+            "0.500"
+          ],
+          [
+            "109.89",
+            "0.500"
+          ],
+          [
+            "109.88",
+            "0.500"
+          ],
+          [
+            "109.87",
+            "0.500"
+          ],
+          [
+            "109.86",
+            "0.500"
+          ],
+          [
+            "109.85",
+            "0.500"
+          ],
+          [
+            "109.84",
+            "0.500"
+          ],
+          [
+            "109.83",
+            "0.500"
+          ],
+          [
+            "109.82",
+            "0.500"
+          ],
+          [
+            "109.81",
+            "0.500"
+          ]
+        ],
+        "asks": [
+          [
+            "110.31",
+            "0.500"
+          ],
+          [
+            "110.32",
+            "0.500"
+          ],
+          [
+            "110.33",
+            "0.500"
+          ],
+          [
+            "110.34",
+            "0.500"
+          ],
+          [
+            "110.35",
+            "0.500"
+          ],
+          [
+            "110.36",
+            "0.500"
+          ],
+          [
+            "110.37",
+            "0.500"
+          ],
+          [
+            "110.38",
+            "0.500"
+          ],
+          [
+            "110.39",
+            "0.500"
+          ],
+          [
+            "110.40",
+            "0.500"
+          ],
+          [
+            "110.41",
+            "0.500"
+          ],
+          [
+            "110.42",
+            "0.500"
+          ],
+          [
+            "110.43",
+            "0.500"
+          ],
+          [
+            "110.44",
+            "0.500"
+          ],
+          [
+            "110.45",
+            "0.500"
+          ],
+          [
+            "110.46",
+            "0.500"
+          ],
+          [
+            "110.47",
+            "0.500"
+          ],
+          [
+            "110.48",
+            "0.500"
+          ],
+          [
+            "110.49",
+            "0.500"
+          ],
+          [
+            "110.50",
+            "0.500"
+          ],
+          [
+            "110.51",
+            "0.500"
+          ],
+          [
+            "110.52",
+            "0.500"
+          ],
+          [
+            "110.53",
+            "0.500"
+          ],
+          [
+            "110.54",
+            "0.500"
+          ],
+          [
+            "110.55",
+            "0.500"
+          ],
+          [
+            "110.56",
+            "0.500"
+          ],
+          [
+            "110.57",
+            "0.500"
+          ],
+          [
+            "110.58",
+            "0.500"
+          ],
+          [
+            "110.59",
+            "0.500"
+          ],
+          [
+            "110.60",
+            "0.500"
+          ],
+          [
+            "110.61",
+            "0.500"
+          ],
+          [
+            "110.62",
+            "0.500"
+          ],
+          [
+            "110.63",
+            "0.500"
+          ],
+          [
+            "110.64",
+            "0.500"
+          ],
+          [
+            "110.65",
+            "0.500"
+          ],
+          [
+            "110.66",
+            "0.500"
+          ],
+          [
+            "110.67",
+            "0.500"
+          ],
+          [
+            "110.68",
+            "0.500"
+          ],
+          [
+            "110.69",
+            "0.500"
+          ],
+          [
+            "110.70",
+            "0.500"
+          ],
+          [
+            "110.71",
+            "0.500"
+          ],
+          [
+            "110.72",
+            "0.500"
+          ],
+          [
+            "110.73",
+            "0.500"
+          ],
+          [
+            "110.74",
+            "0.500"
+          ],
+          [
+            "110.75",
+            "0.500"
+          ],
+          [
+            "110.76",
+            "0.500"
+          ],
+          [
+            "110.77",
+            "0.500"
+          ],
+          [
+            "110.78",
+            "0.500"
+          ],
+          [
+            "110.79",
+            "0.500"
+          ],
+          [
+            "110.80",
+            "0.500"
+          ]
+        ]
+      },
+      "ticker": null,
+      "venue_order_cap": null,
+      "maker_fee": null
+    }
+  },
+  "expected": {
+    "ref_price": "110.305",
+    "in_range": true,
+    "ladder": {
+      "rungs": 20,
+      "range_min": "100",
+      "range_max": "120",
+      "gap_bps": "96.42",
+      "gap_min_bps": "96",
+      "gap_max_bps": "97.25",
+      "rest_cap": 8
+    },
+    "rungs": [
+      {
+        "index": 0,
+        "price": "100",
+        "tp_price": "100.1",
+        "budget_usd": "100",
+        "size": "1",
+        "notional_usd": "100",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 1,
+        "price": "100.96",
+        "tp_price": "101.07",
+        "budget_usd": "100",
+        "size": "0.99",
+        "notional_usd": "99.9504",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 2,
+        "price": "101.93",
+        "tp_price": "102.04",
+        "budget_usd": "100",
+        "size": "0.981",
+        "notional_usd": "99.99333",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 3,
+        "price": "102.92",
+        "tp_price": "103.03",
+        "budget_usd": "100",
+        "size": "0.971",
+        "notional_usd": "99.93532",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 4,
+        "price": "103.91",
+        "tp_price": "104.02",
+        "budget_usd": "100",
+        "size": "0.962",
+        "notional_usd": "99.96142",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 5,
+        "price": "104.91",
+        "tp_price": "105.02",
+        "budget_usd": "100",
+        "size": "0.953",
+        "notional_usd": "99.97923",
+        "status": "resting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 6,
+        "price": "105.92",
+        "tp_price": "106.03",
+        "budget_usd": "100",
+        "size": "0.944",
+        "notional_usd": "99.98848",
+        "status": "resting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 7,
+        "price": "106.94",
+        "tp_price": "107.05",
+        "budget_usd": "100",
+        "size": "0.935",
+        "notional_usd": "99.9889",
+        "status": "resting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 8,
+        "price": "107.97",
+        "tp_price": "108.08",
+        "budget_usd": "100",
+        "size": "0.926",
+        "notional_usd": "99.98022",
+        "status": "resting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 9,
+        "price": "109.02",
+        "tp_price": "109.13",
+        "budget_usd": "100",
+        "size": "0.917",
+        "notional_usd": "99.97134",
+        "status": "resting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 10,
+        "price": "110.07",
+        "tp_price": "110.19",
+        "budget_usd": "100",
+        "size": "0.908",
+        "notional_usd": "99.94356",
+        "status": "resting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 11,
+        "price": "111.13",
+        "tp_price": "111.25",
+        "budget_usd": "100",
+        "size": "0.899",
+        "notional_usd": "99.90587",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 12,
+        "price": "112.2",
+        "tp_price": "112.32",
+        "budget_usd": "100",
+        "size": "0.891",
+        "notional_usd": "99.9702",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 13,
+        "price": "113.28",
+        "tp_price": "113.4",
+        "budget_usd": "100",
+        "size": "0.882",
+        "notional_usd": "99.91296",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 14,
+        "price": "114.37",
+        "tp_price": "114.49",
+        "budget_usd": "100",
+        "size": "0.874",
+        "notional_usd": "99.95938",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 15,
+        "price": "115.48",
+        "tp_price": "115.6",
+        "budget_usd": "100",
+        "size": "0.865",
+        "notional_usd": "99.8902",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 16,
+        "price": "116.59",
+        "tp_price": "116.71",
+        "budget_usd": "100",
+        "size": "0.857",
+        "notional_usd": "99.91763",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 17,
+        "price": "117.71",
+        "tp_price": "117.83",
+        "budget_usd": "100",
+        "size": "0.849",
+        "notional_usd": "99.93579",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 18,
+        "price": "118.85",
+        "tp_price": "118.97",
+        "budget_usd": "100",
+        "size": "0.841",
+        "notional_usd": "99.95285",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 19,
+        "price": "120",
+        "tp_price": "120.12",
+        "budget_usd": "100",
+        "size": "0.833",
+        "notional_usd": "99.96",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      }
+    ],
+    "stats": {
+      "avg_cost_if_filled": "109.37",
+      "avg_to_current_price": "104.86",
+      "committed_now_usd": "1099.69",
+      "can_rest_now": 6,
+      "resting_now_usd": "599.85",
+      "waiting_usd": "1400.15",
+      "per_rung_usd_min": "99.89",
+      "per_rung_usd_max": "100",
+      "per_rung_size_min": "0.833",
+      "per_rung_size_max": "1",
+      "position_if_filled": "18.278",
+      "cost_if_filled_usd": "1999.1",
+      "unallocated_usd": "0.9",
+      "avg_entry": "109.37",
+      "exit_price": "110.12",
+      "exit_slippage_bps": "16.58",
+      "engine_assumed_slippage_bps": "30",
+      "book_can_absorb_pct": "100",
+      "book_fully_absorbs": true,
+      "book_levels": 50,
+      "round_trip_fee_bps": null,
+      "net_take_profit_bps": null
+    },
+    "issues": [
+      {
+        "code": "fees_unknown",
+        "severity": "warning",
+        "field": "take_profit_bps",
+        "rung": null,
+        "message": "Binance does not publish your maker fee without API keys, so the preview cannot check that the 10 bps take-profit covers it on both the buy and the sell: keep the take-profit above twice your maker fee."
+      }
+    ],
+    "advanced_set_count": 1,
+    "debug": {
+      "positions": [
+        "0",
+        "0.052631578947368421052631578947368421052631578947368",
+        "0.10526315789473684210526315789473684210526315789474",
+        "0.15789473684210526315789473684210526315789473684211",
+        "0.21052631578947368421052631578947368421052631578947",
+        "0.26315789473684210526315789473684210526315789473684",
+        "0.31578947368421052631578947368421052631578947368421",
+        "0.36842105263157894736842105263157894736842105263158",
+        "0.42105263157894736842105263157894736842105263157895",
+        "0.47368421052631578947368421052631578947368421052632",
+        "0.52631578947368421052631578947368421052631578947368",
+        "0.57894736842105263157894736842105263157894736842105",
+        "0.63157894736842105263157894736842105263157894736842",
+        "0.68421052631578947368421052631578947368421052631579",
+        "0.73684210526315789473684210526315789473684210526316",
+        "0.78947368421052631578947368421052631578947368421053",
+        "0.84210526315789473684210526315789473684210526315789",
+        "0.89473684210526315789473684210526315789473684210526",
+        "0.94736842105263157894736842105263157894736842105263",
+        "1"
+      ],
+      "weights": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ]
+    }
+  }
+}

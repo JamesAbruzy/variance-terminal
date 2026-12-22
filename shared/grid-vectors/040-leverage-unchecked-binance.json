@@ -1,0 +1,234 @@
+{
+  "format": 1,
+  "name": "040-leverage-unchecked-binance",
+  "description": "Binance publishes no maximum leverage without keys: leverage_unchecked (a warning).",
+  "input": {
+    "config": {
+      "schema_version": 1,
+      "venue": "binance",
+      "account": "main",
+      "symbol": "BTC-PERP",
+      "market_type": "perp",
+      "leverage": 5,
+      "grid_type": "static",
+      "range": {
+        "min_price": "80000",
+        "max_price": "86000"
+      },
+      "bins": null,
+      "dynamic": null,
+      "ladder": {
+        "rungs": 6,
+        "spacing": "auto",
+        "spacing_bps": null,
+        "placement": 0
+      },
+      "take_profit_bps": "10",
+      "total_usd": "1200",
+      "capital": {
+        "shape": "spot",
+        "weighting": 0,
+        "concentration": 0
+      },
+      "signals": {
+        "when_not_bullish": "pause_buys",
+        "timeframe": "1h",
+        "agreement": "majority",
+        "follow_regime": false,
+        "indicators": []
+      },
+      "adaptation": {
+        "enabled": false,
+        "spacing_from_volatility": 0,
+        "spacing_from_regime": 0,
+        "capital_from_regime": 0,
+        "weighting_from_momentum": 0,
+        "take_profit_from_regime": 0
+      },
+      "risk": {
+        "stop_loss_bps": null,
+        "max_position_usd": null,
+        "max_open_orders": 8,
+        "activation_band_bps": "500",
+        "post_only_cushion_bps": "1",
+        "park_far_exits_bps": null
+      }
+    },
+    "market": {
+      "meta": {
+        "venue": "binance",
+        "symbol": "BTC-PERP",
+        "market_type": "perp",
+        "base": "BTC",
+        "quote": "USDT",
+        "tick_size": "0.10",
+        "lot_size": "0.001",
+        "min_size": "0.001",
+        "min_notional": "100",
+        "max_leverage": null,
+        "max_price_sig_figs": null
+      },
+      "book": {
+        "bids": [
+          [
+            "83083.00",
+            "1.500"
+          ],
+          [
+            "83082.90",
+            "2.100"
+          ]
+        ],
+        "asks": [
+          [
+            "83083.10",
+            "2.000"
+          ]
+        ]
+      },
+      "ticker": null,
+      "venue_order_cap": null,
+      "maker_fee": null
+    }
+  },
+  "expected": {
+    "ref_price": "83083.05",
+    "in_range": true,
+    "ladder": {
+      "rungs": 6,
+      "range_min": "80000",
+      "range_max": "86000",
+      "gap_bps": "145.69",
+      "gap_min_bps": "145.69",
+      "gap_max_bps": "145.7",
+      "rest_cap": 8
+    },
+    "rungs": [
+      {
+        "index": 0,
+        "price": "80000",
+        "tp_price": "80080",
+        "budget_usd": "200",
+        "size": "0.002",
+        "notional_usd": "160",
+        "status": "resting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 1,
+        "price": "81165.5",
+        "tp_price": "81246.7",
+        "budget_usd": "200",
+        "size": "0.002",
+        "notional_usd": "162.331",
+        "status": "resting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 2,
+        "price": "82348",
+        "tp_price": "82430.4",
+        "budget_usd": "200",
+        "size": "0.002",
+        "notional_usd": "164.696",
+        "status": "resting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 3,
+        "price": "83547.8",
+        "tp_price": "83631.4",
+        "budget_usd": "200",
+        "size": "0.002",
+        "notional_usd": "167.0956",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 4,
+        "price": "84765",
+        "tp_price": "84849.8",
+        "budget_usd": "200",
+        "size": "0.002",
+        "notional_usd": "169.53",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      },
+      {
+        "index": 5,
+        "price": "86000",
+        "tp_price": "86086",
+        "budget_usd": "200",
+        "size": "0.002",
+        "notional_usd": "172",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": false
+      }
+    ],
+    "stats": {
+      "avg_cost_if_filled": "82971",
+      "avg_to_current_price": "81171.2",
+      "committed_now_usd": "487.03",
+      "can_rest_now": 3,
+      "resting_now_usd": "487.03",
+      "waiting_usd": "712.97",
+      "per_rung_usd_min": "160",
+      "per_rung_usd_max": "172",
+      "per_rung_size_min": "0.002",
+      "per_rung_size_max": "0.002",
+      "position_if_filled": "0.012",
+      "cost_if_filled_usd": "995.65",
+      "unallocated_usd": "204.35",
+      "avg_entry": "82971",
+      "exit_price": "83083",
+      "exit_slippage_bps": "0.01",
+      "engine_assumed_slippage_bps": "30",
+      "book_can_absorb_pct": "100",
+      "book_fully_absorbs": true,
+      "book_levels": 2,
+      "round_trip_fee_bps": null,
+      "net_take_profit_bps": null
+    },
+    "issues": [
+      {
+        "code": "leverage_unchecked",
+        "severity": "warning",
+        "field": "leverage",
+        "rung": null,
+        "message": "Binance does not publish the maximum leverage for BTC-PERP; it is checked when trading starts."
+      },
+      {
+        "code": "fees_unknown",
+        "severity": "warning",
+        "field": "take_profit_bps",
+        "rung": null,
+        "message": "Binance does not publish your maker fee without API keys, so the preview cannot check that the 10 bps take-profit covers it on both the buy and the sell: keep the take-profit above twice your maker fee."
+      }
+    ],
+    "advanced_set_count": 1,
+    "debug": {
+      "positions": [
+        "0",
+        "0.2",
+        "0.4",
+        "0.6",
+        "0.8",
+        "1"
+      ],
+      "weights": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ]
+    }
+  }
+}

@@ -1,0 +1,87 @@
+# Production stack for the VPS: Postgres + engine (FastAPI) + web (nginx serving the React app).
+#
+# Safety by design:
+#   - Only `web` publishes a port, and only on 127.0.0.1 (the VPS's loopback). Reach it with an
+#     SSH tunnel from your laptop (one line):
+#       ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:8080:127.0.0.1:8080 -L "[::1]:8080:127.0.0.1:8080" user@vps
+#     then open http://terminal.localhost:8080. The tunnel holds the laptop's :8080 on BOTH loopback
+#     addresses because browsers try [::1] first for *.localhost; with only 127.0.0.1, another app on
+#     [::1]:8080 would get the session cookie. Writing the addresses keeps the laptop end private to
+#     the laptop, and ExitOnForwardFailure makes ssh stop instead of running half-bound (README,
+#     "Open the UI from your laptop").
+#     Docker writes its own iptables rules and BYPASSES ufw for published ports, so a plain
+#     "8080:80" would be open to the whole internet even with ufw enabled. Never remove 127.0.0.1.
+#   - `db` and `engine` publish nothing; they are reachable only on the internal compose network.
+#   - The engine always starts DISARMED and, unless TRADING_MODE says otherwise, in PAPER mode.
+#
+# Secrets come from the repo-root .env file (copy .env.example; never commit .env).
+# Usage: see README.md, section "Run with Docker Compose on an Ubuntu 24.04 VPS".
+# Docker is not installed on the dev machine, so scripts/check_compose.py checks these safety
+# rules statically (it runs as part of scripts/check.sh and scripts/check.ps1).
+
+name: terminal
+
+services:
+  db:
+    image: postgres:16.15-alpine3.24
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-terminal}
+      # `:?` makes compose stop with this message instead of starting a DB with no password.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-terminal}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # `$$` escapes compose interpolation, so the shell inside the container expands these.
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    # Rotate container logs so they cannot fill the disk (reused below via the YAML anchor).
+    logging: &default-logging
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+    # no ports: the database is reachable only from the engine on the compose network
+
+  engine:
+    build: ./engine
+    restart: unless-stopped
+    # Venue keys, the operator password hash, session settings, etc. come from .env.
+    env_file: .env
+    # `environment` wins over `env_file`: production docs are off and the DB is always Postgres.
+    environment:
+      APP_ENV: prod
+      # The password goes into this URL unescaped, so it must be letters and digits only
+      # (`openssl rand -hex 24`); `@`, `/` or `%` would change the host or the password it uses.
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-terminal}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/${POSTGRES_DB:-terminal}
+      # Browser addresses the engine trusts: only the SSH-tunnel URLs on the published port 8080.
+      # WHY: cookies ignore ports, so a page on any other 127.0.0.1/localhost port (another
+      # project's Vite server on :5173, say) is "same site" as the tunnel; this list is what keeps
+      # such pages out. `:-` also replaces a BLANK .env value, so a copied .env.example never adds
+      # the dev :5173 origins. To use another tunnel port, set ALLOWED_ORIGINS in .env; that value
+      # replaces this whole list (README, "Open the UI from your laptop").
+      ALLOWED_ORIGINS: "${ALLOWED_ORIGINS:-http://terminal.localhost:8080,http://127.0.0.1:8080,http://localhost:8080}"
+    depends_on:
+      db:
+        condition: service_healthy
+    security_opt: ["no-new-privileges:true"]
+    # Time for the engine to shut down cleanly (close adapters, write the "Engine stopped" event).
+    stop_grace_period: 20s
+    logging: *default-logging
+    # no ports: only the web container talks to the engine
+
+  web:
+    build: ./web
+    restart: unless-stopped
+    depends_on:
+      engine:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:80"     # localhost only; reach it through an SSH tunnel (keep 8080 in step with ALLOWED_ORIGINS above)
+    security_opt: ["no-new-privileges:true"]
+    logging: *default-logging
+
+volumes:
+  # Postgres data survives `docker compose down`. `docker compose down -v` DELETES it.
+  pgdata:

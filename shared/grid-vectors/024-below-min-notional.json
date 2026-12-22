@@ -1,0 +1,396 @@
+{
+  "format": 1,
+  "name": "024-below-min-notional",
+  "description": "Binance BTC-PERP's minimum order value of 100: $95 budgets buy one lot worth about $83, so every rung is rung_below_min_notional.",
+  "input": {
+    "config": {
+      "schema_version": 1,
+      "venue": "binance",
+      "account": "main",
+      "symbol": "BTC-PERP",
+      "market_type": "perp",
+      "leverage": 2,
+      "grid_type": "static",
+      "range": {
+        "min_price": "80000",
+        "max_price": "86000"
+      },
+      "bins": null,
+      "dynamic": null,
+      "ladder": {
+        "rungs": 12,
+        "spacing": "auto",
+        "spacing_bps": null,
+        "placement": 0
+      },
+      "take_profit_bps": "10",
+      "total_usd": "1140",
+      "capital": {
+        "shape": "spot",
+        "weighting": 0,
+        "concentration": 0
+      },
+      "signals": {
+        "when_not_bullish": "pause_buys",
+        "timeframe": "1h",
+        "agreement": "majority",
+        "follow_regime": false,
+        "indicators": []
+      },
+      "adaptation": {
+        "enabled": false,
+        "spacing_from_volatility": 0,
+        "spacing_from_regime": 0,
+        "capital_from_regime": 0,
+        "weighting_from_momentum": 0,
+        "take_profit_from_regime": 0
+      },
+      "risk": {
+        "stop_loss_bps": null,
+        "max_position_usd": null,
+        "max_open_orders": 8,
+        "activation_band_bps": "500",
+        "post_only_cushion_bps": "1",
+        "park_far_exits_bps": null
+      }
+    },
+    "market": {
+      "meta": {
+        "venue": "binance",
+        "symbol": "BTC-PERP",
+        "market_type": "perp",
+        "base": "BTC",
+        "quote": "USDT",
+        "tick_size": "0.10",
+        "lot_size": "0.001",
+        "min_size": "0.001",
+        "min_notional": "100",
+        "max_leverage": null,
+        "max_price_sig_figs": null
+      },
+      "book": {
+        "bids": [
+          [
+            "83083.00",
+            "1.500"
+          ],
+          [
+            "83082.90",
+            "2.100"
+          ]
+        ],
+        "asks": [
+          [
+            "83083.10",
+            "2.000"
+          ]
+        ]
+      },
+      "ticker": null,
+      "venue_order_cap": null,
+      "maker_fee": null
+    }
+  },
+  "expected": {
+    "ref_price": "83083.05",
+    "in_range": true,
+    "ladder": {
+      "rungs": 12,
+      "range_min": "80000",
+      "range_max": "86000",
+      "gap_bps": "65.96",
+      "gap_min_bps": "65.95",
+      "gap_max_bps": "65.97",
+      "rest_cap": 8
+    },
+    "rungs": [
+      {
+        "index": 0,
+        "price": "80000",
+        "tp_price": "80080",
+        "budget_usd": "95",
+        "size": "0.001",
+        "notional_usd": "80",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": true
+      },
+      {
+        "index": 1,
+        "price": "80527.7",
+        "tp_price": "80608.3",
+        "budget_usd": "95",
+        "size": "0.001",
+        "notional_usd": "80.5277",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": true
+      },
+      {
+        "index": 2,
+        "price": "81058.8",
+        "tp_price": "81139.9",
+        "budget_usd": "95",
+        "size": "0.001",
+        "notional_usd": "81.0588",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": true
+      },
+      {
+        "index": 3,
+        "price": "81593.5",
+        "tp_price": "81675.1",
+        "budget_usd": "95",
+        "size": "0.001",
+        "notional_usd": "81.5935",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": true
+      },
+      {
+        "index": 4,
+        "price": "82131.7",
+        "tp_price": "82213.9",
+        "budget_usd": "95",
+        "size": "0.001",
+        "notional_usd": "82.1317",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": true
+      },
+      {
+        "index": 5,
+        "price": "82673.5",
+        "tp_price": "82756.2",
+        "budget_usd": "95",
+        "size": "0.001",
+        "notional_usd": "82.6735",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": true
+      },
+      {
+        "index": 6,
+        "price": "83218.8",
+        "tp_price": "83302.1",
+        "budget_usd": "95",
+        "size": "0.001",
+        "notional_usd": "83.2188",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": true
+      },
+      {
+        "index": 7,
+        "price": "83767.8",
+        "tp_price": "83851.6",
+        "budget_usd": "95",
+        "size": "0.001",
+        "notional_usd": "83.7678",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": true
+      },
+      {
+        "index": 8,
+        "price": "84320.3",
+        "tp_price": "84404.7",
+        "budget_usd": "95",
+        "size": "0.001",
+        "notional_usd": "84.3203",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": true
+      },
+      {
+        "index": 9,
+        "price": "84876.5",
+        "tp_price": "84961.4",
+        "budget_usd": "95",
+        "size": "0.001",
+        "notional_usd": "84.8765",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": true
+      },
+      {
+        "index": 10,
+        "price": "85436.4",
+        "tp_price": "85521.9",
+        "budget_usd": "95",
+        "size": "0.001",
+        "notional_usd": "85.4364",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": true
+      },
+      {
+        "index": 11,
+        "price": "86000",
+        "tp_price": "86086",
+        "budget_usd": "95",
+        "size": "0.001",
+        "notional_usd": "86",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": true
+      }
+    ],
+    "stats": {
+      "avg_cost_if_filled": "82967.1",
+      "avg_to_current_price": "81330.9",
+      "committed_now_usd": "487.99",
+      "can_rest_now": 0,
+      "resting_now_usd": "0",
+      "waiting_usd": "1140",
+      "per_rung_usd_min": "80",
+      "per_rung_usd_max": "86",
+      "per_rung_size_min": "0.001",
+      "per_rung_size_max": "0.001",
+      "position_if_filled": "0.012",
+      "cost_if_filled_usd": "995.6",
+      "unallocated_usd": "144.4",
+      "avg_entry": "82967.1",
+      "exit_price": "83083",
+      "exit_slippage_bps": "0.01",
+      "engine_assumed_slippage_bps": "30",
+      "book_can_absorb_pct": "100",
+      "book_fully_absorbs": true,
+      "book_levels": 2,
+      "round_trip_fee_bps": null,
+      "net_take_profit_bps": null
+    },
+    "issues": [
+      {
+        "code": "leverage_unchecked",
+        "severity": "warning",
+        "field": "leverage",
+        "rung": null,
+        "message": "Binance does not publish the maximum leverage for BTC-PERP; it is checked when trading starts."
+      },
+      {
+        "code": "rung_below_min_notional",
+        "severity": "error",
+        "field": "capital",
+        "rung": 0,
+        "message": "Rung 1 at 80000 would be a $80.00 order, below the minimum order value of $100 on BTC-PERP."
+      },
+      {
+        "code": "rung_below_min_notional",
+        "severity": "error",
+        "field": "capital",
+        "rung": 1,
+        "message": "Rung 2 at 80527.7 would be a $80.52 order, below the minimum order value of $100 on BTC-PERP."
+      },
+      {
+        "code": "rung_below_min_notional",
+        "severity": "error",
+        "field": "capital",
+        "rung": 2,
+        "message": "Rung 3 at 81058.8 would be a $81.05 order, below the minimum order value of $100 on BTC-PERP."
+      },
+      {
+        "code": "rung_below_min_notional",
+        "severity": "error",
+        "field": "capital",
+        "rung": 3,
+        "message": "Rung 4 at 81593.5 would be a $81.59 order, below the minimum order value of $100 on BTC-PERP."
+      },
+      {
+        "code": "rung_below_min_notional",
+        "severity": "error",
+        "field": "capital",
+        "rung": 4,
+        "message": "Rung 5 at 82131.7 would be a $82.13 order, below the minimum order value of $100 on BTC-PERP."
+      },
+      {
+        "code": "rung_below_min_notional",
+        "severity": "error",
+        "field": "capital",
+        "rung": 5,
+        "message": "Rung 6 at 82673.5 would be a $82.67 order, below the minimum order value of $100 on BTC-PERP."
+      },
+      {
+        "code": "rung_below_min_notional",
+        "severity": "error",
+        "field": "capital",
+        "rung": 6,
+        "message": "Rung 7 at 83218.8 would be a $83.21 order, below the minimum order value of $100 on BTC-PERP."
+      },
+      {
+        "code": "rung_below_min_notional",
+        "severity": "error",
+        "field": "capital",
+        "rung": 7,
+        "message": "Rung 8 at 83767.8 would be a $83.76 order, below the minimum order value of $100 on BTC-PERP."
+      },
+      {
+        "code": "rung_below_min_notional",
+        "severity": "error",
+        "field": "capital",
+        "rung": 8,
+        "message": "Rung 9 at 84320.3 would be a $84.32 order, below the minimum order value of $100 on BTC-PERP."
+      },
+      {
+        "code": "rung_below_min_notional",
+        "severity": "error",
+        "field": "capital",
+        "rung": 9,
+        "message": "Rung 10 at 84876.5 would be a $84.87 order, below the minimum order value of $100 on BTC-PERP."
+      },
+      {
+        "code": "rung_below_min_notional",
+        "severity": "error",
+        "field": "capital",
+        "rung": 10,
+        "message": "Rung 11 at 85436.4 would be a $85.43 order, below the minimum order value of $100 on BTC-PERP."
+      },
+      {
+        "code": "rung_below_min_notional",
+        "severity": "error",
+        "field": "capital",
+        "rung": 11,
+        "message": "Rung 12 at 86000 would be a $86.00 order, below the minimum order value of $100 on BTC-PERP."
+      },
+      {
+        "code": "fees_unknown",
+        "severity": "warning",
+        "field": "take_profit_bps",
+        "rung": null,
+        "message": "Binance does not publish your maker fee without API keys, so the preview cannot check that the 10 bps take-profit covers it on both the buy and the sell: keep the take-profit above twice your maker fee."
+      }
+    ],
+    "advanced_set_count": 1,
+    "debug": {
+      "positions": [
+        "0",
+        "0.090909090909090909090909090909090909090909090909091",
+        "0.18181818181818181818181818181818181818181818181818",
+        "0.27272727272727272727272727272727272727272727272727",
+        "0.36363636363636363636363636363636363636363636363636",
+        "0.45454545454545454545454545454545454545454545454545",
+        "0.54545454545454545454545454545454545454545454545455",
+        "0.63636363636363636363636363636363636363636363636364",
+        "0.72727272727272727272727272727272727272727272727273",
+        "0.81818181818181818181818181818181818181818181818182",
+        "0.90909090909090909090909090909090909090909090909091",
+        "1"
+      ],
+      "weights": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ]
+    }
+  }
+}

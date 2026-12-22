@@ -1,0 +1,390 @@
+{
+  "format": 1,
+  "name": "058-min-notional-message-rounds-down",
+  "description": "$120 over 12 rungs on SOL-PERP: rung 1 is a $9.9984 order, so the message says '$9.99' (rounded down), never '$10.00' next to the $10 minimum.",
+  "input": {
+    "config": {
+      "schema_version": 1,
+      "venue": "lighter",
+      "account": "main",
+      "symbol": "SOL-PERP",
+      "market_type": "perp",
+      "leverage": 1,
+      "grid_type": "static",
+      "range": {
+        "min_price": "104.15",
+        "max_price": "117.776"
+      },
+      "bins": null,
+      "dynamic": null,
+      "ladder": {
+        "rungs": 12,
+        "spacing": "auto",
+        "spacing_bps": null,
+        "placement": 0
+      },
+      "take_profit_bps": "10",
+      "total_usd": "120",
+      "capital": {
+        "shape": "spot",
+        "weighting": 0,
+        "concentration": 0
+      },
+      "signals": {
+        "when_not_bullish": "pause_buys",
+        "timeframe": "1h",
+        "agreement": "majority",
+        "follow_regime": false,
+        "indicators": []
+      },
+      "adaptation": {
+        "enabled": false,
+        "spacing_from_volatility": 0,
+        "spacing_from_regime": 0,
+        "capital_from_regime": 0,
+        "weighting_from_momentum": 0,
+        "take_profit_from_regime": 0
+      },
+      "risk": {
+        "stop_loss_bps": null,
+        "max_position_usd": null,
+        "max_open_orders": 8,
+        "activation_band_bps": "500",
+        "post_only_cushion_bps": "1",
+        "park_far_exits_bps": null
+      }
+    },
+    "market": {
+      "meta": {
+        "venue": "lighter",
+        "symbol": "SOL-PERP",
+        "market_type": "perp",
+        "base": "SOL",
+        "quote": "USDC",
+        "tick_size": "0.001",
+        "lot_size": "0.001",
+        "min_size": "0.050",
+        "min_notional": "10",
+        "max_leverage": "50",
+        "max_price_sig_figs": null
+      },
+      "book": {
+        "bids": [
+          [
+            "110.299",
+            "5.200"
+          ],
+          [
+            "110.298",
+            "3.100"
+          ],
+          [
+            "110.297",
+            "40.000"
+          ]
+        ],
+        "asks": [
+          [
+            "110.300",
+            "4.000"
+          ],
+          [
+            "110.301",
+            "8.000"
+          ]
+        ]
+      },
+      "ticker": null,
+      "venue_order_cap": 30,
+      "maker_fee": "0"
+    }
+  },
+  "expected": {
+    "ref_price": "110.2995",
+    "in_range": true,
+    "ladder": {
+      "rungs": 12,
+      "range_min": "104.15",
+      "range_max": "117.776",
+      "gap_bps": "112.4",
+      "gap_min_bps": "112.34",
+      "gap_max_bps": "112.48",
+      "rest_cap": 8
+    },
+    "rungs": [
+      {
+        "index": 0,
+        "price": "104.15",
+        "tp_price": "104.255",
+        "budget_usd": "10",
+        "size": "0.096",
+        "notional_usd": "9.9984",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": true
+      },
+      {
+        "index": 1,
+        "price": "105.32",
+        "tp_price": "105.426",
+        "budget_usd": "10",
+        "size": "0.094",
+        "notional_usd": "9.90008",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": true
+      },
+      {
+        "index": 2,
+        "price": "106.504",
+        "tp_price": "106.611",
+        "budget_usd": "10",
+        "size": "0.093",
+        "notional_usd": "9.904872",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": true
+      },
+      {
+        "index": 3,
+        "price": "107.701",
+        "tp_price": "107.809",
+        "budget_usd": "10",
+        "size": "0.092",
+        "notional_usd": "9.908492",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": true
+      },
+      {
+        "index": 4,
+        "price": "108.912",
+        "tp_price": "109.021",
+        "budget_usd": "10",
+        "size": "0.091",
+        "notional_usd": "9.910992",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": true
+      },
+      {
+        "index": 5,
+        "price": "110.136",
+        "tp_price": "110.247",
+        "budget_usd": "10",
+        "size": "0.09",
+        "notional_usd": "9.91224",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": true
+      },
+      {
+        "index": 6,
+        "price": "111.374",
+        "tp_price": "111.486",
+        "budget_usd": "10",
+        "size": "0.089",
+        "notional_usd": "9.912286",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": true
+      },
+      {
+        "index": 7,
+        "price": "112.626",
+        "tp_price": "112.739",
+        "budget_usd": "10",
+        "size": "0.088",
+        "notional_usd": "9.911088",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": true
+      },
+      {
+        "index": 8,
+        "price": "113.892",
+        "tp_price": "114.006",
+        "budget_usd": "10",
+        "size": "0.087",
+        "notional_usd": "9.908604",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": true
+      },
+      {
+        "index": 9,
+        "price": "115.172",
+        "tp_price": "115.288",
+        "budget_usd": "10",
+        "size": "0.086",
+        "notional_usd": "9.904792",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": true
+      },
+      {
+        "index": 10,
+        "price": "116.466",
+        "tp_price": "116.583",
+        "budget_usd": "10",
+        "size": "0.085",
+        "notional_usd": "9.89961",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": true
+      },
+      {
+        "index": 11,
+        "price": "117.776",
+        "tp_price": "117.894",
+        "budget_usd": "10",
+        "size": "0.084",
+        "notional_usd": "9.893184",
+        "status": "waiting",
+        "below_min_size": false,
+        "below_min_notional": true
+      }
+    ],
+    "stats": {
+      "avg_cost_if_filled": "110.665",
+      "avg_to_current_price": "107.077",
+      "committed_now_usd": "59.54",
+      "can_rest_now": 0,
+      "resting_now_usd": "0",
+      "waiting_usd": "120",
+      "per_rung_usd_min": "9.89",
+      "per_rung_usd_max": "10",
+      "per_rung_size_min": "0.084",
+      "per_rung_size_max": "0.096",
+      "position_if_filled": "1.075",
+      "cost_if_filled_usd": "118.96",
+      "unallocated_usd": "1.04",
+      "avg_entry": "110.665",
+      "exit_price": "110.299",
+      "exit_slippage_bps": "0.05",
+      "engine_assumed_slippage_bps": "30",
+      "book_can_absorb_pct": "100",
+      "book_fully_absorbs": true,
+      "book_levels": 3,
+      "round_trip_fee_bps": "0",
+      "net_take_profit_bps": "10"
+    },
+    "issues": [
+      {
+        "code": "rung_below_min_notional",
+        "severity": "error",
+        "field": "capital",
+        "rung": 0,
+        "message": "Rung 1 at 104.15 would be a $9.99 order, below the minimum order value of $10 on SOL-PERP."
+      },
+      {
+        "code": "rung_below_min_notional",
+        "severity": "error",
+        "field": "capital",
+        "rung": 1,
+        "message": "Rung 2 at 105.32 would be a $9.90 order, below the minimum order value of $10 on SOL-PERP."
+      },
+      {
+        "code": "rung_below_min_notional",
+        "severity": "error",
+        "field": "capital",
+        "rung": 2,
+        "message": "Rung 3 at 106.504 would be a $9.90 order, below the minimum order value of $10 on SOL-PERP."
+      },
+      {
+        "code": "rung_below_min_notional",
+        "severity": "error",
+        "field": "capital",
+        "rung": 3,
+        "message": "Rung 4 at 107.701 would be a $9.90 order, below the minimum order value of $10 on SOL-PERP."
+      },
+      {
+        "code": "rung_below_min_notional",
+        "severity": "error",
+        "field": "capital",
+        "rung": 4,
+        "message": "Rung 5 at 108.912 would be a $9.91 order, below the minimum order value of $10 on SOL-PERP."
+      },
+      {
+        "code": "rung_below_min_notional",
+        "severity": "error",
+        "field": "capital",
+        "rung": 5,
+        "message": "Rung 6 at 110.136 would be a $9.91 order, below the minimum order value of $10 on SOL-PERP."
+      },
+      {
+        "code": "rung_below_min_notional",
+        "severity": "error",
+        "field": "capital",
+        "rung": 6,
+        "message": "Rung 7 at 111.374 would be a $9.91 order, below the minimum order value of $10 on SOL-PERP."
+      },
+      {
+        "code": "rung_below_min_notional",
+        "severity": "error",
+        "field": "capital",
+        "rung": 7,
+        "message": "Rung 8 at 112.626 would be a $9.91 order, below the minimum order value of $10 on SOL-PERP."
+      },
+      {
+        "code": "rung_below_min_notional",
+        "severity": "error",
+        "field": "capital",
+        "rung": 8,
+        "message": "Rung 9 at 113.892 would be a $9.90 order, below the minimum order value of $10 on SOL-PERP."
+      },
+      {
+        "code": "rung_below_min_notional",
+        "severity": "error",
+        "field": "capital",
+        "rung": 9,
+        "message": "Rung 10 at 115.172 would be a $9.90 order, below the minimum order value of $10 on SOL-PERP."
+      },
+      {
+        "code": "rung_below_min_notional",
+        "severity": "error",
+        "field": "capital",
+        "rung": 10,
+        "message": "Rung 11 at 116.466 would be a $9.89 order, below the minimum order value of $10 on SOL-PERP."
+      },
+      {
+        "code": "rung_below_min_notional",
+        "severity": "error",
+        "field": "capital",
+        "rung": 11,
+        "message": "Rung 12 at 117.776 would be a $9.89 order, below the minimum order value of $10 on SOL-PERP."
+      }
+    ],
+    "advanced_set_count": 1,
+    "debug": {
+      "positions": [
+        "0",
+        "0.090909090909090909090909090909090909090909090909091",
+        "0.18181818181818181818181818181818181818181818181818",
+        "0.27272727272727272727272727272727272727272727272727",
+        "0.36363636363636363636363636363636363636363636363636",
+        "0.45454545454545454545454545454545454545454545454545",
+        "0.54545454545454545454545454545454545454545454545455",
+        "0.63636363636363636363636363636363636363636363636364",
+        "0.72727272727272727272727272727272727272727272727273",
+        "0.81818181818181818181818181818181818181818181818182",
+        "0.90909090909090909090909090909090909090909090909091",
+        "1"
+      ],
+      "weights": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ]
+    }
+  }
+}

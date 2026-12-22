@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+/* Dark mode follows a `dark` class on <html> (set from the theme store), not the OS setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens. Each one becomes Tailwind utilities, e.g. --color-panel -> bg-panel,
+ * border-panel, text-panel. Light values live here; dark values override them below.
+ * `static` makes Tailwind always emit every variable, because the dark override needs them.
+ */
+@theme static {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  --color-bg: #ffffff;
+  --color-panel: #f6f7f9;
+  --color-border: #e3e6ea;
+  /* The edge that identifies a form control (an input's border, a switch's off track) must
+     reach 3:1 against bg and panel (WCAG 1.4.11, non-text contrast); --color-border is only
+     about 1.3:1. Plain dividers and panel outlines keep using --color-border. */
+  --color-input-border: #7d8590;
+  --color-text: #111418;
+  --color-muted: #6b7280;
+  --color-primary: #1f6feb;
+  --color-primary-soft: #e8f0fd;
+  --color-resting: #3b6fd8;
+  --color-waiting: #9fb8a3;
+  /* A running grid's rungs that hold inventory (Phase 4 editor): a bar colour, never text. */
+  --color-holding: #d97706;
+  /* ok / warn / danger are also used as small text, so they are dark enough for WCAG AA
+     (4.5:1) on both bg and panel. Status dots only need 3:1, which these pass easily. */
+  --color-ok: #15803d;
+  --color-warn: #b45309;
+  --color-danger: #b91c1c;
+  --color-idle: #9ca3af;
+
+  /* Solid button fills: darker than the accent where needed so white 12px text passes 4.5:1.
+     (--color-primary stays the accent for focus rings, toggles and active borders: 3:1 is
+     enough there.) */
+  --color-primary-fill: #1f6feb;
+  --color-danger-fill: #b91c1c;
+
+  /* PAPER badge */
+  --color-paper-bg: #fef3c7;
+  --color-paper-fg: #92400e;
+  --color-paper-border: #f59e0b;
+}
+
+/* Unlayered, so it wins over the @theme layer when <html class="dark">. */
+.dark {
+  color-scheme: dark;
+  --color-bg: #0f1115;
+  --color-panel: #161a20;
+  --color-border: #262b33;
+  --color-input-border: #66707c;
+  --color-text: #e6e8eb;
+  --color-muted: #9aa3ae;
+  --color-primary: #3b82f6;
+  --color-primary-soft: rgb(59 130 246 / 0.16);
+  --color-resting: #5b8def;
+  --color-waiting: #5f7a63;
+  --color-holding: #f59e0b;
+  --color-ok: #22c55e;
+  --color-warn: #f59e0b;
+  --color-danger: #ef4444;
+  --color-idle: #6b7280;
+
+  --color-primary-fill: #2563eb;
+  --color-danger-fill: #dc2626;
+
+  --color-paper-bg: rgb(245 158 11 / 0.14);
+  --color-paper-fg: #fbbf24;
+  --color-paper-border: rgb(245 158 11 / 0.6);
+}
+
+/* Every number on screen: monospace with equal-width digits so columns line up. */
+@utility num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    /* Dense trading-terminal layout: 13px base. */
+    font-size: 13px;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Thin 1px borders everywhere default to the theme border colour. */
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-border);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 1px;
+  }
+}
