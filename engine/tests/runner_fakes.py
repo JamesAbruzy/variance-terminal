@@ -81,6 +81,7 @@ from app.venues.base import PaperPermit
 D = Decimal
 TIE_OUT_TOLERANCE = D("1E-9")
 QUIET_TURNS = 20  # extra loop turns a settle watches the idle probes for
+REAL_WAIT_S = 0.02  # real seconds GridWorld.wait gives a task before it moves virtual time
 
 # Lighter SOL-PERP with the reference rules (tick 0.001, lot 0.001, minimum 0.050 SOL and $10).
 GRID_SOL = MarketSpec(
@@ -310,6 +311,11 @@ class GridWorld:
         steps = 0
         await self.settle()
         while not task.done() and steps < int(max_s / 0.05):
+            # The task's own database calls run in a real thread that no idle probe watches. Give
+            # them a moment of real time first, or a slow machine burns all the virtual time.
+            await asyncio.wait({task}, timeout=REAL_WAIT_S)
+            if task.done():
+                break
             await self.advance(0.05)
             steps += 1
         if not task.done():
