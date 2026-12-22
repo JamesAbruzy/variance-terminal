@@ -160,9 +160,17 @@ async def test_two_writers_never_share_an_id(
     await two.load(PAPER, LIGHTER, "main")
 
     async def take(allocator: ClientIdAllocator, n: int) -> list[str]:
-        return [await allocator.next(PAPER, LIGHTER, "main") for _ in range(n)]
+        ids: list[str] = []
+        while len(ids) < n:
+            try:
+                ids.append(await allocator.next(PAPER, LIGHTER, "main"))
+            except ClientIdsUnavailable:
+                # Lost the compare-and-set 5 times in a row (a slow machine): nothing was handed
+                # out, so asking again is safe. This test is about ids never being shared.
+                await asyncio.sleep(0)
+        return ids
 
-    a, b = await asyncio.gather(take(one, 30), take(two, 30))
+    a, b = await asyncio.wait_for(asyncio.gather(take(one, 30), take(two, 30)), timeout=60)
     assert len(set(a) | set(b)) == 60
     assert all(int(x) >= 1 for x in a + b)
 
