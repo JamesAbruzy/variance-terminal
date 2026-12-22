@@ -537,3 +537,9 @@ Venue API keys go in the "VENUE API KEYS" section of `.env`. Leave them blank fo
 ## Security
 
 Read [docs/SECURITY.md](docs/SECURITY.md) for the threat model, the API key rules (trade-only, withdrawals disabled, IP-whitelisted, and where a venue cannot meet them), the sign-in and session design, known gaps and the incident checklist. [docs/DEPLOY.md](docs/DEPLOY.md) covers VPS hardening, backups and logs.
+
+---
+
+## Licence
+
+[MIT](LICENSE).
